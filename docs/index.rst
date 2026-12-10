@@ -21,6 +21,7 @@ Groupe 08 — Documentation scientifique
    04_dwsim
    05_python
    06_gui
+   application
    07_resultats
    08_optimisation
    09_conclusion
