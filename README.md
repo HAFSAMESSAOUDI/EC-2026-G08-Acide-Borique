@@ -13,13 +13,13 @@ Le lien de documentation devient accessible après activation de GitHub Pages et
 
 ## Objectif
 
-Étudier le procédé attribué, établir les bilans de matière et d'énergie, justifier les modèles thermodynamiques et comparer les simulations DWSIM et Python. Développer une interface graphique et analyser les possibilités d'optimisation.
+Étudier le procédé attribué, établir les bilans de matière et d'énergie, justifier les modèles thermodynamiques et comparer le cas Aspen Plus aux calculs Python. Développer une interface graphique et analyser les possibilités d'optimisation.
 
 ## Organisation
 
 | Dossier | Contenu attendu |
 | --- | --- |
-| `DWSIM/` | Flowsheet natif, données d'entrée et version DWSIM |
+| `Aspen/` | Sauvegarde Aspen Plus, spécifications du cas et version utilisée |
 | `Python/` | Modèles, calculs, dépendances et instructions d'exécution |
 | `GUI/` | Sources de l'interface et guide de lancement |
 | `Resultats/` | Données CSV, graphiques, scénarios et comparaison |
@@ -28,7 +28,7 @@ Le lien de documentation devient accessible après activation de GitHub Pages et
 
 ## Installation et utilisation
 
-**DWSIM :** installer la version précisée dans `DWSIM/README.md`, puis ouvrir le fichier de simulation qui y sera indiqué. Documenter les composants, le modèle thermodynamique, les unités et la convergence.
+**Aspen Plus :** consulter `Aspen/README.md`, ouvrir `Aspen/Acide_Borique_G08.bkp`, exécuter le cas et vérifier sa convergence. Les résultats doivent être exportés depuis Aspen avant de les comparer avec Python.
 
 **Python et GUI :** les commandes exactes, les versions et les dépendances seront ajoutées par le groupe dans `Python/README.md` et `GUI/README.md`. Choix possibles pour la GUI : Streamlit, Dash ou PySide ; le choix doit être justifié et les sources doivent être déposées.
 

@@ -1,5 +1,5 @@
 # Résultats et comparaison
 
-Conserver les résultats numériques en CSV avec unités, les graphiques et les scripts qui les reproduisent. Définir une base identique pour DWSIM et Python : alimentation, pression, température, composition, hypothèses et critères de convergence.
+Conserver les résultats numériques en CSV avec unités, les graphiques et les scripts qui les reproduisent. Définir une base identique pour Aspen Plus et Python : alimentation, pression, température, composition, hypothèses et critères de convergence. Archiver le rapport Aspen d'un calcul convergé avant de remplir les colonnes de comparaison.
 
 Le fichier `comparaison.csv` est un en-tête à remplir, sans données fictives. L'écart relatif est à définir explicitement ; lorsque la référence vaut zéro, utiliser un écart absolu ou un autre indicateur adapté.

@@ -2,7 +2,7 @@
 ===========================
 
 Décrire chaque opération, les courants, les recyclages et les utilités.
-Numéroter les équipements et les flux de façon cohérente avec DWSIM.
+Numéroter les équipements et les flux de façon cohérente avec le flowsheet Aspen Plus.
 
 Déposer le PFD final en SVG ou PNG dans ``docs/_static/`` puis l'insérer
 avec la directive ``figure``. Conserver également sa source éditable.
