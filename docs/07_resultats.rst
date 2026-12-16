@@ -1,11 +1,11 @@
-Résultats et comparaison DWSIM/Python
+Résultats et comparaison Aspen Plus/Python
 =====================================
 
 Comparer les modèles sur des scénarios identiques. Définir les indicateurs :
 rendement, pureté, consommation énergétique, récupération d'eau, productivité
 ou granulométrie selon le sujet.
 
-Le fichier CSV fourni contient uniquement les en-têtes, sans valeurs inventées :
+Le fichier Aspen fourni est une sauvegarde du cas, sans rapport de résultats calculés. Le CSV ci-dessous contient uniquement les en-têtes; compléter les valeurs après une exécution convergée, sans inventer de résultats :
 
 .. literalinclude:: ../Resultats/comparaison.csv
    :language: text

@@ -18,7 +18,7 @@ Groupe 08 — Documentation scientifique
    01_contexte
    02_procede_pfd
    03_modelisation
-   04_dwsim
+   04_aspen
    05_python
    06_gui
    application

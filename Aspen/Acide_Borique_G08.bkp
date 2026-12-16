@@ -1,0 +1,1375 @@
+MM "40.0" FLAVOR "NO" VERSION "40.0" DATETIME "Wed Dec 16 20:46:15 2026" 
+MACHINE "WIN-NT/VC"  ; 
+startlibrary
+version1
+NumLibs = 4
+Built-In
+ACM Built-In
+ACM Models
+Hybrid Models
+NumCats = 12
+Mixers/Splitters
+active
+Separators
+active
+Exchangers
+active
+Columns
+active
+Reactors
+active
+Pressure Changers
+active
+Manipulators
+active
+Solids
+active
+Solids Separators
+active
+User Models
+active
+Controllers
+active
+Batch Models
+active
+endlibrary
+; 
+8
+>VERSION 0
+SEPAR01
+Flash2
+Built-In
+FLASH2
+>VERSION 0
+COND
+Heater
+Built-In
+HEATER
+>VERSION 0
+CRSTLZER
+Crystallizer
+Built-In
+CRYSTALLIZER
+>VERSION 0
+FILTRE
+Filter
+Built-In
+FILTER
+>VERSION 0
+HEATER01
+Heater
+Built-In
+HEATER
+>VERSION 0
+LAVEUR
+SWash
+Built-In
+SWASH
+>VERSION 0
+B4
+ClChng
+Built-In
+CLCHNG
+>VERSION 0
+FLASH2
+Flash2
+Built-In
+FLASH2
+? SETUP MAIN ? \ "RUN-CLASS" RUN-CLASS = FLOWSHEET \ \ SIMULATE INTERACTIVE
+ = NO MOLEFLOW = MOLEFLOW TFFFILE = "CHEM_M" VISITED = 1 \ ? SETUP GLOBAL ? 
+\ "IN-UNITS" INSET = METCHEM \ \ "STREAM-CLASS" SCLASS = MIXCISLD \ ? SETUP 
+DIAGNOSTICS ? ? SETUP "SIM-OPTIONS" ? ; "METCHEM_MOLE" ; ? SETUP "MODEL-OPTION" 
+? ; "METCHEM_MOLE" ; ? SETUP "UNITS-SET" METCBAR ? \ DESCRIPTION DESCRIPTION
+ = "Metric Units with C, BAR, GCAL/HR, and CUM" \ \ MMLOCAL \ \ UNITSET 
+BASESET = MET ( 3 3 3 3 3 3 3 3 3 3 3 7 18 3 3 5 3 3 3 5 3 4 3 3 3 3 1 3 3 3 
+4 3 7 3 3 3 1 1 4 4 3 3 3 3 3 3 3 3 3 3 3 3 14 3 3 3 3 3 3 3 3 3 3 4 3 3 3 3 
+3 3 3 3 3 3 5 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 7 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 ) \ ? SETUP "UNITS-SET" METCHEM ? \ DESCRIPTION DESCRIPTION
+ = "Metric Units for chemical process applications" \ \ MMLOCAL \ \ UNITSET 
+BASESET = MET ( 3 3 3 3 3 3 3 3 3 3 3 7 18 3 3 5 3 3 3 5 3 4 3 3 3 3 1 3 3 3 
+4 3 7 3 3 3 3 1 4 4 3 3 1 3 3 3 3 3 3 3 3 3 14 3 3 3 3 3 3 3 3 3 3 4 3 3 3 3 
+3 3 3 3 3 3 5 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 7 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 ) \ ? SETUP "UNITS-SET" METCKGCM ? \ DESCRIPTION 
+DESCRIPTION = "Metric Units for C, KG/SQCM, GCAL/HR, and CUM" \ \ MMLOCAL \ 
+\ UNITSET BASESET = MET ( 3 3 3 3 3 3 3 3 3 3 3 7 18 3 3 5 3 3 3 8 3 4 3 3 3 
+3 1 3 3 3 4 3 7 3 3 3 3 3 4 4 3 3 3 3 3 3 3 3 3 3 3 3 14 3 3 3 3 3 3 3 3 3 3 
+4 3 3 3 3 3 3 3 3 3 3 8 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 7 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 ) \ ? SETUP "UNITS-SET" "SI-CBAR" ? \ DESCRIPTION 
+DESCRIPTION = "International System Units with C, BAR, and /HR" \ \ MMLOCAL 
+\ \ UNITSET BASESET = SI ( 1 1 1 1 1 1 1 1 1 3 3 7 1 1 1 1 1 1 1 5 1 4 1 1 1 
+1 1 1 1 1 4 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 4 5 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 ) \ ? SETUP "RUN-CONTROL" ? ? SETUP DESCRIPTION ? 
+\ DESCRIP DESCRIP = ( "Chemical Simulation with Metric Units :" 
+"C, bar, kg/hr, kmol/hr, Gcal/hr, cum/hr." " " "Property Method: NRTL" " " 
+"Flow basis for input: Mole" " " "Stream report composition: Mole flow" ) \ ? 
+ODATABANKS ? \ ODATABANKS AUTO-PARAM = YES \ ? "DATA-SERVICE" ? \ 
+"DATA-SERVICE" PROJLOCATION = "Acide_Borique_G08_MIXCISLD - Copy (2)_PD" 
+MAPPEDMODEL = "Acide_Borique_G08_MIXCISLD - Copy (2).bkp" \ ? DATABANKS ? \ 
+DATABANKS FILE-SYM-NAM = ( "APV140 ASPENPCD" "APV140 AQUEOUS" "APV140 SOLIDS" 
+"APV140 INORGANIC" "APESV140 AP-EOS" "NISTV140 NIST-TRC" "APV140 PURE40" ) 
+\ ? COMPONENTS MAIN ? \ COMPONENTS CID = WATER ANAME = H2O OUTNAME = WATER 
+DBNAME1 = "WATER" ANAME1 = "H2O" /  CID = "HYDRO-01" ANAME = H3BO3 OUTNAME = 
+"HYDRO-01" TYPE = SOLID DBNAME1 = "HYDROGEN-ORTHOBORATE" ANAME1 = "H3BO3" /  
+CID = "SODIU-01" ANAME = NA2SO4 OUTNAME = "SODIU-01" DBNAME1 = "SODIUM-SULFATE" 
+ANAME1 = "NA2SO4" /  CID = "H3O+" ANAME = H3O+ OUTNAME = "H3O+" DBNAME1 = 
+"H3O+" ANAME1 = "H3O+" /  CID = "NA+" ANAME = NA+ OUTNAME = "NA+" DBNAME1 = 
+"NA+" ANAME1 = "NA+" /  CID = H2SO4 ANAME = H2SO4 OUTNAME = H2SO4 DBNAME1 = 
+"SULFURIC-ACID" ANAME1 = "H2SO4" /  CID = "HSO4-" ANAME = HSO4- OUTNAME = 
+"HSO4-" DBNAME1 = "HSO4-" ANAME1 = "HSO4-" /  CID = "OH-" ANAME = OH- OUTNAME
+ = "OH-" DBNAME1 = "OH-" ANAME1 = "OH-" /  CID = "SO4--" ANAME = SO4-2 
+OUTNAME = "SO4--" DBNAME1 = "SO4--" ANAME1 = "SO4-2" /  CID = "HYDRO-02" 
+ANAME = H3BO3 OUTNAME = "HYDRO-02" DBNAME1 = "HYDROGEN-ORTHOBORATE" ANAME1 = 
+"H3BO3" \ ? COMPONENTS "ADA/PCS" "LE-PROP-DATA" ? ; "METCHEM_MOLE" ; ? 
+COMPONENTS "COMP-LIST" GLOBAL ? ? COMPONENTS "MOIST-COMPS" ? \ "MOIST-COMPS" 
+COMP = ( WATER ) \ ? COMPONENTS "UNIFAC-GROUP" ? ? SOLVE ? \ "RUN-MODE" MODE
+ = SIM \ ? "DYN-OPTIONS" ? ? "BIO-COMPS" ? ? CHEMISTRY GLOBAL ? ; 
+"METCHEM_MOLE" ; \ PARAM GAMMA-BASIS = UNSYMMETRIC \ \ DISS ELECID = "SODIU-01" 
+DISS-CID = "SO4--" DISS-COEF = 1 <0> <0> /  ELECID = "SODIU-01" DISS-CID = 
+"NA+" DISS-COEF = 2 <0> <0> \ \ STOIC REACNO = 1 STOIC-CID = WATER COEF = -1 
+<0> <0> /  REACNO = 1 STOIC-CID = "HSO4-" COEF = -1 <0> <0> /  REACNO = 2 
+STOIC-CID = H2SO4 COEF = -1 <0> <0> /  REACNO = 2 STOIC-CID = WATER COEF = -1 
+<0> <0> /  REACNO = 3 STOIC-CID = WATER COEF = -2 <0> <0> \ \ STOIC1 REACNO1
+ = 1 STOIC-CID1 = "H3O+" COEF1 = 1 <0> <0> /  REACNO1 = 1 STOIC-CID1 = "SO4--" 
+COEF1 = 1 <0> <0> /  REACNO1 = 2 STOIC-CID1 = "H3O+" COEF1 = 1 <0> <0> /  
+REACNO1 = 2 STOIC-CID1 = "HSO4-" COEF1 = 1 <0> <0> /  REACNO1 = 3 STOIC-CID1
+ = "OH-" COEF1 = 1 <0> <0> /  REACNO1 = 3 STOIC-CID1 = "H3O+" COEF1 = 1 <0> 
+<0> \ \ K-STOIC K-S-REACNO = 1 \ \ K-STOIC K-S-REACNO = 2 \ \ K-STOIC 
+K-S-REACNO = 3 A = 132.89888 <0> <0> B = -13445.900391 <0> <0> C = -22.477301 
+<0> <0> D = 0 <0> <0> \ \ STOIC-DATA S-D-REACNO = 1 /  S-D-REACNO = 2 /  
+S-D-REACNO = 3 \ \ ALLREACT RXNID = "1" RXNTYPE = "Equilibrium" /  RXNID = "2" 
+RXNTYPE = "Equilibrium" /  RXNID = "3" RXNTYPE = "Equilibrium" /  RXNID = 
+"SODIU-01" RXNTYPE = "Dissociation" \ ? FLOWSHEET GLOBAL ? \ BLOCK BLKID = 
+SEPAR01 BLKTYPE = "FLASH2" MDLTYPE = "Flash2" IN = ( "L-CHAUFF" M0-1 ) 
+OUT = ( VAPEUR M0-1 CONCENT M1-2 ) \ \ BLOCK BLKID = COND BLKTYPE = "HEATER" 
+MDLTYPE = "Heater" IN = ( VAPEUR M0-1 ) OUT = ( EAUREC M0-1 ) \ \ BLOCK BLKID
+ = CRSTLZER BLKTYPE = "CRYSTALLIZER" MDLTYPE = "Crystallizer" IN = ( "CONC-MX" 
+M0-1 ) OUT = ( "LIQ+SOL" M0-1 ) \ \ BLOCK BLKID = FILTRE BLKTYPE = "FILTER" 
+MDLTYPE = "Filter" IN = ( "LIQ+SOL" M0-1 ) OUT = ( LIQUIDE M0-1 CRISTALS M1-2 
+) \ \ BLOCK BLKID = HEATER01 BLKTYPE = "HEATER" MDLTYPE = "Heater" IN = ( 
+ALIM M0-1 ) OUT = ( "L-CHAUFF" M0-1 ) \ \ BLOCK BLKID = LAVEUR BLKTYPE = 
+"SWASH" MDLTYPE = "SWash" IN = ( CRISTALS M0-1 "L-LAVAGE" M1-2 ) OUT = ( 
+"CRIS-LAV" M0-1 LIQUIDLV M1-2 ) \ \ BLOCK BLKID = B4 BLKTYPE = "CLCHNG" 
+MDLTYPE = "ClChng" IN = ( CONCENT M0-1 ) OUT = ( "CONC-MX" M0-1 ) \ \ BLOCK 
+BLKID = FLASH2 BLKTYPE = "FLASH2" MDLTYPE = "Flash2" IN = ( "CRIS-LAV" M0-1 ) 
+OUT = ( CRISTSEC M1-2 "VAP-SEC" M0-1 ) \ \ "DEF-STREAM" SCLASS = "MIXCISLD" 
+\ ? PROPERTIES MAIN ? \ GPROPERTIES GBASEOPSET = ELECNRTL GOPSETNAME = 
+ELECNRTL GCHEMISTRY = GLOBAL GTRUE-COMPS = YES PARCON = -2 \ ? PROPERTIES 
+"OPTION-SETS" ELECNRTL ? \ PARAM BASE = ELECNRTL \ ? PROPERTIES "OPTION-SETS" 
+NRTL ? \ PARAM BASE = NRTL \ ? PROPERTIES "USER-PROPS" ? \ ALLOWSYSTEM 
+SYSALLOWED = NO \ ? PROPERTIES "MOLEC-STRUCT" H2SO4 ? ? PROPERTIES 
+"MOLEC-STRUCT" "H3O+" ? ? PROPERTIES "MOLEC-STRUCT" "HSO4-" ? ? PROPERTIES 
+"MOLEC-STRUCT" "HYDRO-01" ? ? PROPERTIES "MOLEC-STRUCT" "HYDRO-02" ? ? 
+PROPERTIES "MOLEC-STRUCT" "NA+" ? ? PROPERTIES "MOLEC-STRUCT" "OH-" ? ? 
+PROPERTIES "MOLEC-STRUCT" "SO4--" ? ? PROPERTIES "MOLEC-STRUCT" "SODIU-01" ? 
+? PROPERTIES "MOLEC-STRUCT" WATER ? ? PROPERTIES PARAMETERS SUMMARY ? ? 
+PROPERTIES PARAMETERS BINARY SCALAR "HOCETA-1" ? ; "METCHEM_MOLE" ; \ 
+PROP-LIST PARAMNAME = HOCETA SETNO = 1 UNITROW = 0 BDBANK = ( "APV140 EOS-LIT" 
+) \ \ BPVAL PARAMNAME2 = HOCETA CID1 = WATER CID2 = WATER VALUE = 
+"APV140 EOS-LIT" \ ? PROPERTIES PARAMETERS BINARY SCALAR "MLQKIJ-1" ? ; 
+"ENG_MOLE" ; \ PROP-LIST PARAMNAME = MLQKIJ SETNO = 1 UNITROW = 0 \ ? 
+PROPERTIES PARAMETERS BINARY SCALAR "RKTKIJ-1" ? ; "METCHEM_MOLE" ; \ 
+PROP-LIST PARAMNAME = RKTKIJ SETNO = 1 UNITROW = 0 \ ? PROPERTIES PARAMETERS 
+BINARY SCALAR "VLQKIJ-1" ? ; "METCHEM_MOLE" ; \ PROP-LIST PARAMNAME = VLQKIJ 
+SETNO = 1 UNITROW = 0 \ ? PROPERTIES PARAMETERS BINARY "T-DEPENDENT" "ANDKIJ-1" 
+? ; "ENG_MOLE" ; \ PROP-LIST PARAMNAME = ANDKIJ SETNO = 1 UNITROW = 0 
+TUNITROW = 22 TUNITLABEL = F NEL = 2 \ ? PROPERTIES PARAMETERS BINARY 
+"T-DEPENDENT" "ANDMIJ-1" ? ; "ENG_MOLE" ; \ PROP-LIST PARAMNAME = ANDMIJ 
+SETNO = 1 UNITROW = 0 TUNITROW = 22 TUNITLABEL = F NEL = 2 \ ? PROPERTIES 
+PARAMETERS BINARY "T-DEPENDENT" "HENRY-1" ? ; "METCHEM_MOLE" ; \ PROP-LIST 
+PARAMNAME = HENRY SETNO = 1 UNITROW = 20 UNITLABEL = bar TUNITROW = 22 
+TUNITLABEL = C BDBANK = ( "APV140 BINARY" "APV140 HENRY-AP" ) NEL = 7 \ ? 
+PROPERTIES PARAMETERS BINARY "T-DEPENDENT" "MUKIJ-1" ? ; "ENG_MOLE" ; \ 
+PROP-LIST PARAMNAME = MUKIJ SETNO = 1 UNITROW = 0 TUNITROW = 22 TUNITLABEL = 
+F NEL = 6 \ ? PROPERTIES PARAMETERS BINARY "T-DEPENDENT" "MULIJ-1" ? ; 
+"ENG_MOLE" ; \ PROP-LIST PARAMNAME = MULIJ SETNO = 1 UNITROW = 0 TUNITROW = 22 
+TUNITLABEL = F NEL = 11 \ ? PROPERTIES PARAMETERS BINARY "T-DEPENDENT" "NRTL-1" 
+? ; "METCHEM_MOLE" ; \ PROP-LIST PARAMNAME = NRTL SETNO = 1 UNITROW = 0 
+TUNITROW = 22 TUNITLABEL = C BDBANK = ( "APV140 VLE-IG" "APV140 LLE-ASPEN" 
+"APV140 VLE-LIT" ) NEL = 12 ESTIMATE = NO \ ? PROPERTIES PARAMETERS BINARY 
+"T-DEPENDENT" "VLCLK-1" ? ; "METCHEM_MOLE" ; \ PROP-LIST PARAMNAME = VLCLK 
+SETNO = 1 UNITROW = 43 UNITLABEL = "cum/kmol" TUNITROW = 0 BDBANK = ( 
+"APV140 ENRTL-RK" ) NEL = 2 \ \ BPVAL PARAMNAME2 = VLCLK CID1 = "H3O+" CID2
+ = "HSO4-" UNITROW2 = 43 UNITLABEL2 = "cum/kmol" TUNITROW2 = 0 VAL1 = 
+"APV140 ENRTL-RK" VAL2 = "APV140 ENRTL-RK" /  PARAMNAME2 = VLCLK CID1 = "NA+" 
+CID2 = "OH-" UNITROW2 = 43 UNITLABEL2 = "cum/kmol" TUNITROW2 = 0 VAL1 = 
+"APV140 ENRTL-RK" VAL2 = "APV140 ENRTL-RK" /  PARAMNAME2 = VLCLK CID1 = "NA+" 
+CID2 = "SO4--" UNITROW2 = 43 UNITLABEL2 = "cum/kmol" TUNITROW2 = 0 VAL1 = 
+"APV140 ENRTL-RK" VAL2 = "APV140 ENRTL-RK" \ \ PARAM DEFPROPUNIT = "cum/kmol" 
+\ ? PROPERTIES PARAMETERS PAIR "GMELCC-1" ? ; "METCHEM_MOLE" ; \ PROP-LIST 
+PARAMNAME = GMELCC SETNO = 1 UNITROW = 0 BDBANK = ( "APV140 ENRTL-RK" ) \ \ 
+PPVAL PARAMNAME2 = GMELCC 1 CID1A = WATER CID2A = "H3O+" CID2B = "HSO4-" 
+VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 2 CID1A = "H3O+" 
+CID1B = "HSO4-" CID2A = WATER VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2
+ = GMELCC 3 CID1A = WATER CID2A = "H3O+" CID2B = "OH-" VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 4 CID1A = "H3O+" CID1B = "OH-" 
+CID2A = WATER VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 5 CID1A
+ = WATER CID2A = "H3O+" CID2B = "SO4--" VALUE = "APV140 ENRTL-RK" \ \ PPVAL 
+PARAMNAME2 = GMELCC 6 CID1A = "H3O+" CID1B = "SO4--" CID2A = WATER VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 7 CID1A = WATER CID2A = "NA+" 
+CID2B = "HSO4-" VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 8 
+CID1A = "NA+" CID1B = "HSO4-" CID2A = WATER VALUE = "APV140 ENRTL-RK" \ \ 
+PPVAL PARAMNAME2 = GMELCC 9 CID1A = WATER CID2A = "NA+" CID2B = "OH-" VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 10 CID1A = "NA+" CID1B = "OH-" 
+CID2A = WATER VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 11 
+CID1A = WATER CID2A = "NA+" CID2B = "SO4--" VALUE = "APV140 ENRTL-RK" \ \ 
+PPVAL PARAMNAME2 = GMELCC 12 CID1A = "NA+" CID1B = "SO4--" CID2A = WATER 
+VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 13 CID1A = H2SO4 
+CID2A = "H3O+" CID2B = "HSO4-" VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2
+ = GMELCC 14 CID1A = "H3O+" CID1B = "HSO4-" CID2A = H2SO4 VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 15 CID1A = H2SO4 CID2A = "H3O+" 
+CID2B = "SO4--" VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 16 
+CID1A = "H3O+" CID1B = "SO4--" CID2A = H2SO4 VALUE = "APV140 ENRTL-RK" \ \ 
+PPVAL PARAMNAME2 = GMELCC 17 CID1A = "NA+" CID1B = "OH-" CID2A = "NA+" CID2B
+ = "SO4--" VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCC 18 CID1A
+ = "NA+" CID1B = "SO4--" CID2A = "NA+" CID2B = "OH-" VALUE = "APV140 ENRTL-RK" 
+\ ? PROPERTIES PARAMETERS PAIR "GMELCD-1" ? ; "METCHEM_MOLE" ; \ PROP-LIST 
+PARAMNAME = GMELCD SETNO = 1 UNITROW = 22 UNITLABEL = C BDBANK = ( 
+"APV140 ENRTL-RK" ) \ \ PPVAL PARAMNAME2 = GMELCD 1 CID1A = WATER CID2A = 
+"H3O+" CID2B = "HSO4-" VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = 
+GMELCD 2 CID1A = "H3O+" CID1B = "HSO4-" CID2A = WATER VALUE = "APV140 ENRTL-RK" 
+\ \ PPVAL PARAMNAME2 = GMELCD 3 CID1A = WATER CID2A = "H3O+" CID2B = "SO4--" 
+VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCD 4 CID1A = "H3O+" 
+CID1B = "SO4--" CID2A = WATER VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2
+ = GMELCD 5 CID1A = WATER CID2A = "NA+" CID2B = "OH-" VALUE = "APV140 ENRTL-RK" 
+\ \ PPVAL PARAMNAME2 = GMELCD 6 CID1A = "NA+" CID1B = "OH-" CID2A = WATER 
+VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCD 7 CID1A = WATER CID2A
+ = "NA+" CID2B = "SO4--" VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = 
+GMELCD 8 CID1A = "NA+" CID1B = "SO4--" CID2A = WATER VALUE = "APV140 ENRTL-RK" 
+\ \ PPVAL PARAMNAME2 = GMELCD 9 CID1A = H2SO4 CID2A = "H3O+" CID2B = "HSO4-" 
+VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCD 10 CID1A = "H3O+" 
+CID1B = "HSO4-" CID2A = H2SO4 VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2
+ = GMELCD 11 CID1A = H2SO4 CID2A = "H3O+" CID2B = "SO4--" VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCD 12 CID1A = "H3O+" CID1B = 
+"SO4--" CID2A = H2SO4 VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCD 
+13 CID1A = "NA+" CID1B = "OH-" CID2A = "NA+" CID2B = "SO4--" VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCD 14 CID1A = "NA+" CID1B = 
+"SO4--" CID2A = "NA+" CID2B = "OH-" VALUE = "APV140 ENRTL-RK" \ ? PROPERTIES 
+PARAMETERS PAIR "GMELCE-1" ? ; "METCHEM_MOLE" ; \ PROP-LIST PARAMNAME = 
+GMELCE SETNO = 1 UNITROW = 0 BDBANK = ( "APV140 ENRTL-RK" ) \ \ PPVAL 
+PARAMNAME2 = GMELCE 1 CID1A = WATER CID2A = "H3O+" CID2B = "HSO4-" VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCE 2 CID1A = "H3O+" CID1B = 
+"HSO4-" CID2A = WATER VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCE 
+3 CID1A = WATER CID2A = "NA+" CID2B = "OH-" VALUE = "APV140 ENRTL-RK" \ \ 
+PPVAL PARAMNAME2 = GMELCE 4 CID1A = "NA+" CID1B = "OH-" CID2A = WATER VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCE 5 CID1A = WATER CID2A = "NA+" 
+CID2B = "SO4--" VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCE 6 
+CID1A = "NA+" CID1B = "SO4--" CID2A = WATER VALUE = "APV140 ENRTL-RK" \ \ 
+PPVAL PARAMNAME2 = GMELCE 7 CID1A = H2SO4 CID2A = "H3O+" CID2B = "HSO4-" 
+VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCE 8 CID1A = "H3O+" 
+CID1B = "HSO4-" CID2A = H2SO4 VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2
+ = GMELCE 9 CID1A = "NA+" CID1B = "OH-" CID2A = "NA+" CID2B = "SO4--" VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCE 10 CID1A = "NA+" CID1B = 
+"SO4--" CID2A = "NA+" CID2B = "OH-" VALUE = "APV140 ENRTL-RK" \ ? PROPERTIES 
+PARAMETERS PAIR "GMELCN-1" ? ; "METCHEM_MOLE" ; \ PROP-LIST PARAMNAME = 
+GMELCN SETNO = 1 UNITROW = 0 BDBANK = ( "APV140 ENRTL-RK" ) \ \ PPVAL 
+PARAMNAME2 = GMELCN 1 CID1A = WATER CID2A = "H3O+" CID2B = "HSO4-" VALUE = 
+"APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCN 2 CID1A = WATER CID2A = "NA+" 
+CID2B = "OH-" VALUE = "APV140 ENRTL-RK" \ \ PPVAL PARAMNAME2 = GMELCN 3 CID1A
+ = WATER CID2A = "NA+" CID2B = "SO4--" VALUE = "APV140 ENRTL-RK" \ \ PPVAL 
+PARAMNAME2 = GMELCN 4 CID1A = H2SO4 CID2A = "H3O+" CID2B = "HSO4-" VALUE = 
+"APV140 ENRTL-RK" \ ? PROPERTIES "ATTR-COMPS" ? ? POLYMERS ? ? "STREAM-CLASS" 
+SUBSTREAMS ? \ DEF-SUBS-CLA SUBSTREAMS = MIXED \ \ DEF-SUBS-CLA SUBSTREAMS = 
+CISOLID \ \ DEF-SUBS-CLA SUBSTREAMS = NC \ \ DEF-SUBS-CLA SUBSTREAMS = NCPSD 
+\ \ DEF-SUBS-CLA SUBSTREAMS = CIPSD \ ? "STREAM-CLASS" "STREAM-CLASS" ? \ 
+DEFINITION SCLASS = CONVEN \ \ DEFINITION SCLASS = MIXNC \ \ DEFINITION 
+SCLASS = MIXCISLD \ \ DEFINITION SCLASS = MIXNCPSD \ \ DEFINITION SCLASS = 
+MIXCIPSD \ \ DEFINITION SCLASS = MIXCINC \ \ DEFINITION SCLASS = MCINCPSD \ 
+\ HEAT-DEFINE H-SCLASS = HEAT STREAM-ATTR = HEAT \ \ HEAT-DEFINE H-SCLASS = 
+LOAD STREAM-ATTR = LOAD \ ? "STREAM-CLASS" "DEF-STREAMS" ? \ DEFINITION 
+SCLASS = MIXCISLD SLIST = ( "LIQ+SOL" CRISTALS "CRIS-LAV" CRISTSEC LIQUIDE 
+LIQUIDLV "L-LAVAGE" "CONC-MX" ) \ ? "PROP-SET" MAIN HXDESIGN ? ; "METCHEM_MOLE" 
+; \ P1 ID = MASSVFRA \ \ P1 ID = MASSFLMX UNITS = ( "kg/sec" ) \ \ P1 ID = 
+HMX UNITS = ( "J/kg" ) \ \ P1 ID = RHOMX UNITS = ( "kg/cum" ) \ \ P1 ID = 
+CPMX UNITS = ( "J/kg-K" ) \ \ P1 ID = PCMX UNITS = ( "N/sqm" ) \ \ P1 ID = 
+MUMX UNITS = ( "N-sec/sqm" ) \ \ P1 ID = KMX UNITS = ( "Watt/m-K" ) \ \ P1 ID
+ = SIGMAMX UNITS = ( "N/m" ) \ \ P1 ID = MWMX \ \ P2 PHASE = ( T V L ) 
+SYSPRES = YES \ \ DESCRIPTION DESCRIPTION = 
+"Thermal and transport, for heat exchanger design" \ ? "PROP-SET" MAIN 
+HXDSGN2 ? ; "METCHEM_MOLE" ; \ P1 ID = MASSVFRA \ \ P1 ID = MASSFLMX UNITS = 
+( "kg/sec" ) \ \ P1 ID = HMX UNITS = ( "J/kg" ) \ \ P1 ID = RHOMX UNITS = ( 
+"kg/cum" ) \ \ P1 ID = CPMX UNITS = ( "J/kg-K" ) \ \ P1 ID = PCMX UNITS = ( 
+"N/sqm" ) \ \ P1 ID = MUMX UNITS = ( "N-sec/sqm" ) \ \ P1 ID = KMX UNITS = ( 
+"Watt/m-K" ) \ \ P1 ID = SIGMAMX UNITS = ( "N/m" ) \ \ P1 ID = MWMX \ \ P2 
+PHASE = ( T V L1 L2 ) SYSPRES = YES \ \ DESCRIPTION DESCRIPTION = 
+"Thermal and transport, for heat exchanger design" \ ? "PROP-SET" MAIN 
+THERMAL ? ; "METCHEM_MOLE" ; \ P1 ID = HMX UNITS = ( "kcal/kg" ) \ \ P1 ID = 
+CPMX UNITS = ( "cal/gm-K" ) \ \ P1 ID = KMX \ \ P2 SUBSTREAM = MIXED PHASE = 
+( V L ) SYSPRES = YES \ \ DESCRIPTION DESCRIPTION = 
+"Enthalpy, heat capacity, and thermal conductivity" \ ? "PROP-SET" MAIN 
+THERMAL2 ? ; "METCHEM_MOLE" ; \ P1 ID = HMX UNITS = ( "kcal/kg" ) \ \ P1 ID
+ = CPMX UNITS = ( "cal/gm-K" ) \ \ P1 ID = KMX \ \ P2 SUBSTREAM = MIXED PHASE
+ = ( V L1 L2 ) SYSPRES = YES \ \ DESCRIPTION DESCRIPTION = 
+"Enthalpy, heat capacity, and thermal conductivity" \ ? "PROP-SET" MAIN 
+TXPORT ? ; "METCHEM_MOLE" ; \ P1 ID = RHOMX UNITS = ( "gm/cc" ) \ \ P1 ID = 
+MUMX \ \ P1 ID = SIGMAMX \ \ P2 SUBSTREAM = MIXED PHASE = ( V L ) SYSPRES = 
+YES \ \ DESCRIPTION DESCRIPTION = "Density, viscosity, and surface tension" 
+\ ? "PROP-SET" MAIN TXPORT2 ? ; "METCHEM_MOLE" ; \ P1 ID = RHOMX UNITS = ( 
+"gm/cc" ) \ \ P1 ID = MUMX \ \ P1 ID = SIGMAMX \ \ P2 SUBSTREAM = MIXED PHASE
+ = ( V L1 L2 ) SYSPRES = YES \ \ DESCRIPTION DESCRIPTION = 
+"Density, viscosity, and surface tension" \ ? "PROP-SET" MAIN VLE ? ; 
+"METCHEM_MOLE" ; \ P1 ID = PHIMX \ \ P1 ID = GAMMA \ \ P2 SUBSTREAM = MIXED 
+PHASE = ( V L ) SYSPRES = YES \ \ DESCRIPTION DESCRIPTION = 
+"Fugacity, activity, and vapor pressure" \ ? "PROP-SET" MAIN VLLE ? ; 
+"METCHEM_MOLE" ; \ P1 ID = PHIMX \ \ P1 ID = GAMMA \ \ P2 SUBSTREAM = MIXED 
+PHASE = ( V L1 L2 ) SYSPRES = YES \ \ DESCRIPTION DESCRIPTION = 
+"Fugacity, activity, and vapor pressure" \ ? "STREAM-NAMES" ? ? "STREAM-GROUP" 
+All ? \ DESCRIPTION DESCRIPTION = "All streams" \ ? "STREAM-GROUP" Boundary ? 
+\ DESCRIPTION DESCRIPTION = "Boundary streams" \ ? "STREAM-GROUP" Charge ? 
+\ DESCRIPTION DESCRIPTION = "Charge streams" \ ? "STREAM-GROUP" Feeds ? \ 
+DESCRIPTION DESCRIPTION = "Feed streams" \ ? "STREAM-GROUP" Initial ? \ 
+DESCRIPTION DESCRIPTION = "Streams with user-specified values entered" \ ? 
+"STREAM-GROUP" Products ? \ DESCRIPTION DESCRIPTION = "Product streams" \ ? 
+"STREAM-GROUP" Tears ? \ DESCRIPTION DESCRIPTION = 
+"Tear streams manipulated by the convergence algorithms" \ ? STREAM MATERIAL 
+ALIM ? ; "METCHEM_MOLE" ; \ SUBSTREAM SSID = MIXED TEMP = 80. <22> <4> PRES
+ = 1. <20> <3> BASIS = "MASS-FRAC" FLOWBASE = MASS TOTFLOW = 1000. <-80> <3> 
+TOTAL = 1. <-3> <0> JUNK = 4 \ \ SUBSTREAM SSID = CISOLID TOTAL = 0. <0> <0> 
+\ \ MOLE-FLOW SSID1 = MIXED CID = WATER FLOW = 0.84 <-3> <0> /  SSID1 = MIXED 
+CID = "HYDRO-01" FLOW = 0. <-3> <0> /  SSID1 = MIXED CID = "SODIU-01" FLOW = 
+0.01 <-3> <0> /  SSID1 = MIXED CID = "HYDRO-02" FLOW = 0.15 <-3> <0> \ ? 
+STREAM MATERIAL CONCENT ? ; "METCHEM_MOLE" ; \ SUBSTREAM SSID = MIXED TOTAL
+ = 0. <0> <0> \ \ SUBSTREAM SSID = CISOLID TOTAL = 0. <0> <0> \ \ 
+"SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Default</GroupName><TemplateName>Full</TemplateN" 
+"ame><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTempl" 
+"ateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHiera" 
+"rchyStreams>false</IncludesChildHierarchyStreams><CommonShellSettings>" 
+"&lt;srcSettings$StreamIds=""CONCENT""$TemplateName=""Full""&gt;&lt;TFFTabl" 
+"e&gt;&lt;GeneralOptions&gt;Description,SourceAndDestination,StreamClas" 
+"s,MaximumErrorTolerance,CostFlow,PhaseLabel,ComponentAttributes,Partic" 
+"leSizeDistributions,Temperature,Pressure,MolarVaporFraction,MolarLiqui" 
+"dFraction,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarDensity,M" 
+"assVaporFraction,MassLiquidFraction,MassSolidFraction,MassEnthalpy,Mas" 
+"sEntropy,MassDensity,EnthalpyFlow,AverageMolecularWeight,BatchProperti" 
+"es&lt;/GeneralOptions&gt;&lt;ScopeOptions&gt;PhasesForMixedSubstream,T" 
+"otalStream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFractions," 
+"VolumeFlows&lt;/ScopeOptions&gt;&lt;Properties&gt;&lt;Property$Type=""S" 
+"tateConditionProperty""$EngineName=""TEMP""$/&gt;&lt;Property$Type=""State" 
+"ConditionProperty""$EngineName=""PRES""$/&gt;&lt;Property$Type=""StateCond" 
+"itionProperty""$EngineName=""VFRAC""$/&gt;&lt;Property$Type=""StateConditi" 
+"onProperty""$EngineName=""LFRAC""$/&gt;&lt;Property$Type=""StateConditionP" 
+"roperty""$EngineName=""SFRAC""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""MASSVFRA""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""MASSLFRA""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""MASSSFRA""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""HMX""$/&gt;&lt;Property$Type=""StateConditionProperty""" 
+"$EngineName=""MASSHMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$" 
+"EngineName=""SMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engin" 
+"eName=""MASSSMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engine" 
+"Name=""RHOMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNam" 
+"e=""MASSRHOM""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNam" 
+"e=""HFLMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""" 
+"MWMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLE" 
+"FLOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLE" 
+"FRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASS" 
+"FLOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASS" 
+"FRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""VOLF" 
+"LMX""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_cycle""$/" 
+"&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_time""$/&gt;&lt" 
+";Property$Type=""BatchProperty""$EngineName=""cmass_cycle""$/&gt;&lt;Prope" 
+"rty$Type=""BatchProperty""$EngineName=""cmass_time""$/&gt;&lt;Property$Typ" 
+"e=""BatchProperty""$EngineName=""vol_cycle""$/&gt;&lt;Property$Type=""Batch" 
+"Property""$EngineName=""vol_time""$/&gt;&lt;Property$Type=""BatchProperty""" 
+"$EngineName=""enth_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$Engine" 
+"Name=""enth_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cy" 
+"cle_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""oper_time" 
+"""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""ntrain""$/&gt;&lt;" 
+"/Properties&gt;&lt;/TFFTable&gt;&lt;/srcSettings&gt;</CommonShellSetti" 
+"ngs></tffString>" ) \ ? STREAM MATERIAL "CRIS-LAV" ? ; "METCHEM_MOLE" ; \ 
+SUBSTREAM SSID = MIXED TOTAL = 0. <0> <0> \ \ SUBSTREAM SSID = CISOLID TOTAL
+ = 0. <0> <0> \ \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Default</GroupName><TemplateName>Full</TemplateN" 
+"ame><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTempl" 
+"ateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHiera" 
+"rchyStreams>false</IncludesChildHierarchyStreams><CommonShellSettings>" 
+"&lt;srcSettings$StreamIds=""CRIS-LAV""$TemplateName=""Full""&gt;&lt;TFFTab" 
+"le&gt;&lt;GeneralOptions&gt;Description,SourceAndDestination,StreamCla" 
+"ss,MaximumErrorTolerance,CostFlow,PhaseLabel,ComponentAttributes,Parti" 
+"cleSizeDistributions,Temperature,Pressure,MolarVaporFraction,MolarLiqu" 
+"idFraction,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarDensity," 
+"MassVaporFraction,MassLiquidFraction,MassSolidFraction,MassEnthalpy,Ma" 
+"ssEntropy,MassDensity,EnthalpyFlow,AverageMolecularWeight,BatchPropert" 
+"ies&lt;/GeneralOptions&gt;&lt;ScopeOptions&gt;PhasesForMixedSubstream," 
+"TotalStream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFractions" 
+",VolumeFlows&lt;/ScopeOptions&gt;&lt;Properties&gt;&lt;Property$Type=""" 
+"StateConditionProperty""$EngineName=""TEMP""$/&gt;&lt;Property$Type=""Stat" 
+"eConditionProperty""$EngineName=""PRES""$/&gt;&lt;Property$Type=""StateCon" 
+"ditionProperty""$EngineName=""VFRAC""$/&gt;&lt;Property$Type=""StateCondit" 
+"ionProperty""$EngineName=""LFRAC""$/&gt;&lt;Property$Type=""StateCondition" 
+"Property""$EngineName=""SFRAC""$/&gt;&lt;Property$Type=""StateConditionPro" 
+"perty""$EngineName=""MASSVFRA""$/&gt;&lt;Property$Type=""StateConditionPro" 
+"perty""$EngineName=""MASSLFRA""$/&gt;&lt;Property$Type=""StateConditionPro" 
+"perty""$EngineName=""MASSSFRA""$/&gt;&lt;Property$Type=""StateConditionPro" 
+"perty""$EngineName=""HMX""$/&gt;&lt;Property$Type=""StateConditionProperty" 
+"""$EngineName=""MASSHMX""$/&gt;&lt;Property$Type=""StateConditionProperty""" 
+"$EngineName=""SMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engi" 
+"neName=""MASSSMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engin" 
+"eName=""RHOMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""MASSRHOM""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""HFLMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=" 
+"""MWMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOL" 
+"EFLOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOL" 
+"EFRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MAS" 
+"SFLOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MAS" 
+"SFRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""VOL" 
+"FLMX""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_cycle""$" 
+"/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_time""$/&gt;&l" 
+"t;Property$Type=""BatchProperty""$EngineName=""cmass_cycle""$/&gt;&lt;Prop" 
+"erty$Type=""BatchProperty""$EngineName=""cmass_time""$/&gt;&lt;Property$Ty" 
+"pe=""BatchProperty""$EngineName=""vol_cycle""$/&gt;&lt;Property$Type=""Batc" 
+"hProperty""$EngineName=""vol_time""$/&gt;&lt;Property$Type=""BatchProperty" 
+"""$EngineName=""enth_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$Engin" 
+"eName=""enth_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""c" 
+"ycle_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""oper_tim" 
+"e""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""ntrain""$/&gt;&lt" 
+";/Properties&gt;&lt;/TFFTable&gt;&lt;/srcSettings&gt;</CommonShellSett" 
+"ings></tffString>" ) \ ? STREAM MATERIAL CRISTALS ? ; "METCHEM_MOLE" ; \ 
+SUBSTREAM SSID = MIXED TOTAL = 0. <0> <0> \ \ SUBSTREAM SSID = CISOLID TOTAL
+ = 0. <0> <0> \ \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Default</GroupName><TemplateName>Full</TemplateN" 
+"ame><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTempl" 
+"ateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHiera" 
+"rchyStreams>false</IncludesChildHierarchyStreams></tffString>" ) \ ? STREAM 
+MATERIAL EAUREC ? ; "METCHEM_MOLE" ; \ SUBSTREAM SSID = MIXED TOTAL = 0. <0> 
+<0> \ \ SUBSTREAM SSID = CISOLID TOTAL = 0. <0> <0> \ \ "SS-FLOWEMBED" SSXML
+ = ( "<tffString><GroupName>Default</GroupName><TemplateName>Full</TemplateN" 
+"ame><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTempl" 
+"ateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHiera" 
+"rchyStreams>false</IncludesChildHierarchyStreams><CommonShellSettings>" 
+"&lt;srcSettings$StreamIds=""EAUREC""$TemplateName=""Full""&gt;&lt;TFFTable" 
+"&gt;&lt;GeneralOptions&gt;Description,SourceAndDestination,StreamClass" 
+",MaximumErrorTolerance,CostFlow,PhaseLabel,ComponentAttributes,Particl" 
+"eSizeDistributions,Temperature,Pressure,MolarVaporFraction,MolarLiquid" 
+"Fraction,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarDensity,Ma" 
+"ssVaporFraction,MassLiquidFraction,MassSolidFraction,MassEnthalpy,Mass" 
+"Entropy,MassDensity,EnthalpyFlow,AverageMolecularWeight,BatchPropertie" 
+"s&lt;/GeneralOptions&gt;&lt;ScopeOptions&gt;PhasesForMixedSubstream,To" 
+"talStream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFractions,V" 
+"olumeFlows&lt;/ScopeOptions&gt;&lt;Properties&gt;&lt;Property$Type=""St" 
+"ateConditionProperty""$EngineName=""TEMP""$/&gt;&lt;Property$Type=""StateC" 
+"onditionProperty""$EngineName=""PRES""$/&gt;&lt;Property$Type=""StateCondi" 
+"tionProperty""$EngineName=""VFRAC""$/&gt;&lt;Property$Type=""StateConditio" 
+"nProperty""$EngineName=""LFRAC""$/&gt;&lt;Property$Type=""StateConditionPr" 
+"operty""$EngineName=""SFRAC""$/&gt;&lt;Property$Type=""StateConditionPrope" 
+"rty""$EngineName=""MASSVFRA""$/&gt;&lt;Property$Type=""StateConditionPrope" 
+"rty""$EngineName=""MASSLFRA""$/&gt;&lt;Property$Type=""StateConditionPrope" 
+"rty""$EngineName=""MASSSFRA""$/&gt;&lt;Property$Type=""StateConditionPrope" 
+"rty""$EngineName=""HMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$" 
+"EngineName=""MASSHMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$E" 
+"ngineName=""SMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engine" 
+"Name=""MASSSMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineN" 
+"ame=""RHOMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName" 
+"=""MASSRHOM""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName" 
+"=""HFLMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""M" 
+"WMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEF" 
+"LOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEF" 
+"RAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSF" 
+"LOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSF" 
+"RAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""VOLFL" 
+"MX""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_cycle""$/&" 
+"gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_time""$/&gt;&lt;" 
+"Property$Type=""BatchProperty""$EngineName=""cmass_cycle""$/&gt;&lt;Proper" 
+"ty$Type=""BatchProperty""$EngineName=""cmass_time""$/&gt;&lt;Property$Type" 
+"=""BatchProperty""$EngineName=""vol_cycle""$/&gt;&lt;Property$Type=""BatchP" 
+"roperty""$EngineName=""vol_time""$/&gt;&lt;Property$Type=""BatchProperty""$" 
+"EngineName=""enth_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$EngineN" 
+"ame=""enth_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cyc" 
+"le_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""oper_time""" 
+"$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""ntrain""$/&gt;&lt;/" 
+"Properties&gt;&lt;/TFFTable&gt;&lt;/srcSettings&gt;</CommonShellSettin" 
+"gs></tffString>" ) \ ? STREAM MATERIAL "L-LAVAGE" ? ; "METCHEM_MOLE" ; \ 
+SUBSTREAM SSID = MIXED TEMP = 10. <22> <4> PRES = 1. <20> <3> TOTAL = 1. 
+<-89> <0> JUNK = 1 \ \ SUBSTREAM SSID = CISOLID TOTAL = 0. <0> <0> \ \ 
+MOLE-FLOW SSID1 = MIXED CID = WATER FLOW = 1. <-89> <3> \ ? STREAM MATERIAL 
+LIQUIDE ? ; "METCHEM_MOLE" ; \ SUBSTREAM SSID = MIXED TOTAL = 0. <0> <0> \ 
+\ SUBSTREAM SSID = CISOLID TOTAL = 0. <0> <0> \ \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Default</GroupName><TemplateName>Full</TemplateN" 
+"ame><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTempl" 
+"ateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHiera" 
+"rchyStreams>false</IncludesChildHierarchyStreams><CommonShellSettings>" 
+"&lt;srcSettings$StreamIds=""LIQUIDE""$TemplateName=""Full""&gt;&lt;TFFTabl" 
+"e&gt;&lt;GeneralOptions&gt;Description,SourceAndDestination,StreamClas" 
+"s,MaximumErrorTolerance,CostFlow,PhaseLabel,ComponentAttributes,Partic" 
+"leSizeDistributions,Temperature,Pressure,MolarVaporFraction,MolarLiqui" 
+"dFraction,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarDensity,M" 
+"assVaporFraction,MassLiquidFraction,MassSolidFraction,MassEnthalpy,Mas" 
+"sEntropy,MassDensity,EnthalpyFlow,AverageMolecularWeight,BatchProperti" 
+"es&lt;/GeneralOptions&gt;&lt;ScopeOptions&gt;PhasesForMixedSubstream,T" 
+"otalStream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFractions," 
+"VolumeFlows&lt;/ScopeOptions&gt;&lt;Properties&gt;&lt;Property$Type=""S" 
+"tateConditionProperty""$EngineName=""TEMP""$/&gt;&lt;Property$Type=""State" 
+"ConditionProperty""$EngineName=""PRES""$/&gt;&lt;Property$Type=""StateCond" 
+"itionProperty""$EngineName=""VFRAC""$/&gt;&lt;Property$Type=""StateConditi" 
+"onProperty""$EngineName=""LFRAC""$/&gt;&lt;Property$Type=""StateConditionP" 
+"roperty""$EngineName=""SFRAC""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""MASSVFRA""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""MASSLFRA""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""MASSSFRA""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""HMX""$/&gt;&lt;Property$Type=""StateConditionProperty""" 
+"$EngineName=""MASSHMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$" 
+"EngineName=""SMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engin" 
+"eName=""MASSSMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engine" 
+"Name=""RHOMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNam" 
+"e=""MASSRHOM""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNam" 
+"e=""HFLMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""" 
+"MWMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLE" 
+"FLOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLE" 
+"FRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASS" 
+"FLOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASS" 
+"FRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""VOLF" 
+"LMX""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_cycle""$/" 
+"&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_time""$/&gt;&lt" 
+";Property$Type=""BatchProperty""$EngineName=""cmass_cycle""$/&gt;&lt;Prope" 
+"rty$Type=""BatchProperty""$EngineName=""cmass_time""$/&gt;&lt;Property$Typ" 
+"e=""BatchProperty""$EngineName=""vol_cycle""$/&gt;&lt;Property$Type=""Batch" 
+"Property""$EngineName=""vol_time""$/&gt;&lt;Property$Type=""BatchProperty""" 
+"$EngineName=""enth_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$Engine" 
+"Name=""enth_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cy" 
+"cle_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""oper_time" 
+"""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""ntrain""$/&gt;&lt;" 
+"/Properties&gt;&lt;/TFFTable&gt;&lt;/srcSettings&gt;</CommonShellSetti" 
+"ngs></tffString>" ) \ ? STREAM MATERIAL VAPEUR ? ; "METCHEM_MOLE" ; \ 
+SUBSTREAM SSID = MIXED TOTAL = 0. <0> <0> \ \ SUBSTREAM SSID = CISOLID TOTAL
+ = 0. <0> <0> \ \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Default</GroupName><TemplateName>Full</TemplateN" 
+"ame><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTempl" 
+"ateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHiera" 
+"rchyStreams>false</IncludesChildHierarchyStreams></tffString>" ) \ ? "EO-VARS" 
+? \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>All</GroupName><TemplateName>Full</TemplateName>" 
+"<IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTemplateG" 
+"lobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHierarchy" 
+"Streams>false</IncludesChildHierarchyStreams></tffString>" ) \ ? BLOCK 
+HEATER COND ? ; "METCHEM_MOLE" ; ; HEATER ; \ PARAM TEMP = 25. <22> <4> PRES
+ = 1. <20> <3> \ ? BLOCK HEATER HEATER01 ? ; "METCHEM_MOLE" ; ; HEATER ; \ 
+PARAM PRES = 1. <20> <3> DUTY = 240000. <13> <6> SPEC-OPT = PD \ ? BLOCK 
+FLASH2 FLASH2 ? ; "METCHEM_MOLE" ; ; "V-DRUM1" ; \ PARAM TEMP = 110. <22> <4> 
+PRES = 1. <20> <3> \ \ FRAC SUBSTREAM = MIXED \ \ FRAC SUBSTREAM = CISOLID 
+\ ? BLOCK FLASH2 SEPAR01 ? ; "METCHEM_MOLE" ; ; "V-DRUM1" ; \ PARAM TEMP = 
+80. <22> <4> PRES = 1. <20> <3> VFRAC = 0.47619 <0> <0> DUTY = 0. <13> <18> 
+SPEC-OPT = PD \ \ FRAC SUBSTREAM = MIXED \ \ FRAC SUBSTREAM = CISOLID \ ? 
+BLOCK SWASH LAVEUR ? ; "METCHEM_MOLE" ; ; icon1 ; \ PARAM LS-RATIO = 1. <0> 
+<0> \ ? BLOCK CRYSTALLIZER CRSTLZER ? ; "METCHEM_MOLE" ; ; ICON1 ; \ PARAM 
+VOL = 10. <27> <1> OPT-PSD = SPEC TEMP = 20. <22> <4> PRES = 1. <20> <3> 
+NPHASE = 1 PHASE = L SOLVENT-CID = WATER SOL-BASIS = SOLVENT SOL-TYPE = RATIO 
+\ \ OVALL-DISTFN OV-DISTFUNID = 1 OV-DISTFUN = NORMAL OV-D63 = 10. <17> <3> 
+SPEC-OVOPT = D63SV \ \ STOIC REACNO = 1 STOIC-CID = "HYDRO-02" STOIC-SSID = 
+MIXED COEF = -1. <0> <0> \ \ STOIC1 REACNO1 = 1 STOIC-CID1 = "HYDRO-01" 
+STOIC-SSID1 = CISOLID COEF1 = 1. <0> <0> \ \ SOLU-PROFILE SOLUB-TEMP = 0. 
+<22> <4> SOLUB-RATIO = 0.0259 <0> <0> /  SOLUB-TEMP = 10. <22> <4> 
+SOLUB-RATIO = 0.0364 <0> <0> /  SOLUB-TEMP = 20. <22> <4> SOLUB-RATIO = 
+0.0494 <0> <0> /  SOLUB-TEMP = 25. <22> <4> SOLUB-RATIO = 0.0574 <0> <0> /  
+SOLUB-TEMP = 30. <22> <4> SOLUB-RATIO = 0.0678 <0> <0> /  SOLUB-TEMP = 40. 
+<22> <4> SOLUB-RATIO = 0.0873 <0> <0> /  SOLUB-TEMP = 50. <22> <4> 
+SOLUB-RATIO = 0.1141 <0> <0> /  SOLUB-TEMP = 60. <22> <4> SOLUB-RATIO = 0.149 
+<0> <0> /  SOLUB-TEMP = 70. <22> <4> SOLUB-RATIO = 0.1897 <0> <0> /  
+SOLUB-TEMP = 80. <22> <4> SOLUB-RATIO = 0.237 <0> <0> /  SOLUB-TEMP = 90. 
+<22> <4> SOLUB-RATIO = 0.3026 <0> <0> /  SOLUB-TEMP = 100. <22> <4> 
+SOLUB-RATIO = 0.379 <0> <0> \ \ FORCONTROL FCVAR1 = "HYDRO-02" \ ? BLOCK 
+FILTER FILTRE ? ; "METCHEM_MOLE" ; ; ROTARY ; \ PARAM TYPE = "SOLIDS-SEP" 
+SOLID-SPLIT = 0.99 <0> <0> SOLID-LOAD = 0.00338 <0> <0> FLUID-LOAD = 0.055 
+<0> <0> PHASEP-OPT = SPLL PRES = 1. <20> <3> \ ? BLOCK CLCHNG B4 ? ; 
+"METCHEM_MOLE" ; ; ICON1 ; ? "STREAM-PRICE" ? ; "METCHEM_MOLE" ; ? 
+"DESIGN-SPEC" DEBITEV ? ; "METCHEM_MOLE" ; \ DEFINE FVN = DEBITEAU 
+FVN-VARTYPE = "MASS-FLOW" FVN-STREAM = VAPEUR FVN-SUBS = MIXED FVN-COMPONEN
+ = WATER FVN-UOM = "kg/hr" OPT-CATEG = STREAM \ \ SPEC EXPR1 = "DEBITEAU" 
+EXPR2 = "400" \ \ "TOL-SPEC" TOL = "0.01" \ \ VARY VARY-VARTYPE = "BLOCK-VAR" 
+VARYBLOCK = HEATER01 VARYVARIABLE = DUTY VARYSENTENCE = PARAM VARYUOM = 
+"kcal/hr" \ \ LIMITS LOWER = "0" UPPER = "500000" STEP-SIZE = 0.5 <0> <0> 
+MAX-STEP-SIZ = 1. <0> <0> \ ? "EO-CONV-OPTI" ? \ DMO-PARAMS MODE = DEFAULT 
+\ \ DMO-PARAMS MODE = SIMULATION \ \ DMO-PARAMS MODE = "PARAMETER-ESTIMATION" 
+\ \ DMO-PARAMS MODE = RECONCILIATION \ \ DMO-PARAMS MODE = OPTIMIZATION \ \ 
+LSSQP-PARAMS MODE-L = DEFAULT \ \ LSSQP-PARAMS MODE-L = SIMULATION \ \ 
+LSSQP-PARAMS MODE-L = "PARAMETER-ESTIMATION" \ \ LSSQP-PARAMS MODE-L = 
+RECONCILIATION \ \ LSSQP-PARAMS MODE-L = OPTIMIZATION \ \ NSOLVE-PARAM 
+NSOLVE-MODE = DEFAULT \ \ NSOLVE-PARAM NSOLVE-MODE = SIMULATION \ \ 
+NSOLVE-PARAM NSOLVE-MODE = "PARAMETER-ESTIMATION" \ \ XSLP-PARAMS XSLP-MODE
+ = DEFAULT \ \ XSLP-PARAMS XSLP-MODE = SIMULATION \ \ XSLP-PARAMS XSLP-MODE
+ = "PARAMETER-ESTIMATION" \ \ XSLP-PARAMS XSLP-MODE = RECONCILIATION \ \ 
+XSLP-PARAMS XSLP-MODE = OPTIMIZATION \ ? "CONV-OPTIONS" ? ? REPORT 
+"BLOCK-REPORT" ? ? REPORT "STREAM-REPOR" ? \ OPTIONS MOLEFLOW = MOLEFLOW \ ? 
+REPORT "BATCH-OPERAT" ? ; "METCHEM_MOLE" ; ? "STREAM-LIB" ? ; "METCHEM_MOLE" 
+; 
+
+ GRAPHICS_BACKUP
+PFS V 5.00
+$CONFIG
+paramdata APV140 ENRTL-RK
+paramdata APV140 VLE-IG
+paramdata APV140 VLE-RK
+paramdata APV140 VLE-HOC
+paramdata APV140 LLE-LIT
+paramdata APV140 LLE-ASPEN
+paramdata APV140 VLE-LIT
+paramdata APV140 BINARY
+paramdata APV140 HENRY-AP
+paramdata APV140 PITZER
+paramdata APV140 EOS-LIT
+paramdata APV140 SRK-ASPEN
+paramdata APV140 PC-SAFT
+paramdata APV140 POLYPCSF
+paramdata APV140 HYSYS
+paramdata APESV140 AP-EOS
+paramdata NISTV140 NIST-HOC
+paramdata NISTV140 NIST-IG
+paramdata NISTV140 NIST-RK
+paramdata NISTV140 NIST-EOS
+purebank APV140 PURE40
+purebank APV140 AQUEOUS
+purebank APV140 SOLIDS
+purebank APV140 INORGANIC
+purebank APESV140 AP-EOS
+purebank NISTV140 NIST-TRC
+regdbank 0
+ftn_check 1
+autoblockid 0
+autostreamid 0
+showblockid 1
+showstreamid 1
+autoplacement 1
+grid 2
+gridresolution 0.050000
+scale 0
+streamprefix S
+blockprefix B
+labelscale 1.000000
+3DOn 1
+qwformat %.0f
+wformat %.0f
+tempformat %.0f
+presformat %.0f
+flowformat %.0f
+strmqwformat %.0f
+strmwformat %.0f
+vflowformat %.0f
+mflowformat %.0f
+vfracformat %.2f
+pseudobatch 0
+partial 1
+animation 1
+runanyway 0
+globalqw 0
+globalw 0
+globaltemp 0
+globalpres 0
+globalflow 0
+globalstrmqw 0
+globalstrmw 0
+globalvflow 0
+globalmflow 0
+globalvfrac 0
+globalshowcalcerror 1
+globalshowcalcwarning 1
+globalshowdisabled 1
+tooldrawvisible 0
+browserheight 7530
+browserwidth 10725
+browsertreewidth 2450
+polyplusenabled 1
+dynaplusenabled 1
+bfracenabled 1
+rtfenabled 1
+rspenabled 1
+initializeicarus 17
+pinchenabled 0
+linklimit 5000
+material_color 0
+material_style 0
+material_width 1
+material_termid  
+heat_color 0
+heat_style 2
+heat_width 1
+heat_termid Q
+work_color 0
+work_style 1
+work_width 1
+work_termid W
+connections_color 9
+connections_style 3
+connections_width 1
+connections_termid C
+measurements_color 4
+measurements_style 3
+measurements_width 1
+measurements_termid M
+power_color 10
+power_style 5
+power_width 1
+power_termid I
+displayeoconn 0
+displaycalcs 0
+displaytransfers 0
+displaymeas 0
+displaydesignspecs 0
+displaycalccons 0
+displaymeascons 0
+displayothercons 0
+displayeomeas 1
+displayeomeastype 2
+displayothermanipconn 0
+showeoviews 0
+eoautosave 1
+allow_system_userprops 0
+copy_estimation 1
+copy_retrieved 1
+purge_incomp_params 0
+set_default_biparams 0
+set_default_dataset1 0
+set_default_dataset0 1
+bestinput 0
+autosmrun 0
+genallpropset 0
+strmresformdefault 0
+roottype 0
+exchangerfile 1
+streamformat 1
+runsettingfile 1
+usermodelfile 1
+fortranfile 0
+timeout 1000
+auto_evaluate 0
+customglobaldatapropset1 0 | Custom1 | * | %.2f | 0 | 6
+customglobaldatapropset2 0 | Custom2 | * | %.2f | 1 | 7
+customglobaldatapropset3 0 | Custom3 | * | %.2f | 2 | 8
+customglobaldatapropset4 0 | Custom4 | * | %.2f | 4 | 9
+customglobaldatapropset5 0 | Custom5 | * | %.2f | 5 | 10
+customglobaldatapropset6 0 | Custom6 | * | %.2f | 6 | 11
+customglobaldatapropset7 0 | Custom7 | * | %.2f | 7 | 12
+economics_active 0
+ignoreEOVarNameFixupsOnImport 1
+tpsaupgrade 1
+#
+$_APWNSHELL_SETTINGS
+<FileRootSettings><CaseFileSettings>&lt;CaseFileSettings StreamSummaryFormSettings="&amp;lt;src&amp;gt;&amp;lt;ReferencedPaths&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Results Summary&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Streams.CRISTALS&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Streams.LIQUIDE&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Streams.VAPEUR&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Streams.CONCENT&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Streams.CRIS-LAV&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Streams.EAUREC&amp;lt;/Path&amp;gt;&amp;lt;/ReferencedPaths&amp;gt;&amp;lt;ReferencedTemplates /&amp;gt;&amp;lt;/src&amp;gt;" AOLTempFolderPath="C:\Users\adnan\OneDrive\Documents\Bureau\aspen\acide birique 1\_1354alz_PD" AOLTempProjectName="_1354alz_PD" xmlns="clr-namespace:AspenTech.AspenPlus.Infrastructure;assembly=AspenTech.AspenPlus.Infrastructure" /&gt;</CaseFileSettings><CommonShellSettings>&lt;CommonShellSettings xmlns="http://schemas.aspentech.com/xaml/presentation/visualisation/commonshell" xmlns:atapi="clr-namespace:AspenTech.AspenPlus.Infrastructure;assembly=AspenTech.AspenPlus.Infrastructure" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:atapmaa="clr-namespace:AspenTech.AspenPlus.Modules.ApwnApplication;assembly=ApwnShell" xmlns:atapie="clr-namespace:AspenTech.AspenPlus.Infrastructure.Events;assembly=AspenTech.AspenPlus.Infrastructure" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:apmab="clr-namespace:AspenPlus.Modules.ApwnBrowser;assembly=ApwnShell" xmlns:cxv="http://schemas.aspentech.com/xaml/presentation/cxsviewmodel" xmlns:apmas="clr-namespace:AspenPlus.Modules.ApwnSimulation;assembly=ApwnShell"&gt;&lt;CommonShellSettings.CurrentWorkspace&gt;&lt;ShellWorkspace ActivationBarState="&amp;lt;DashboardPanel IsExpanded=&amp;quot;false&amp;quot; IsTurnedOff=&amp;quot;false&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Item Type=&amp;quot;AspenTech.ActivationDashboard.EconomicAnalysis.DashboardItem&amp;quot;&amp;gt;&amp;amp;lt;!--This is the current state of Economics Analysis Dashboard--&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;Root&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;OnOffState Value=&amp;quot;Off&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;CapitalCost Value=&amp;quot;&amp;quot; Units=&amp;quot;USD&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;UtilityCost Value=&amp;quot;&amp;quot; Units=&amp;quot;USD/Year&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;HasError&amp;amp;gt;false&amp;amp;lt;/HasError&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;_statusCode Value=&amp;quot;-1&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;Flags&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isRunCompleted Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isRunning Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_incompleteButActivated Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_incompleteButLoaded Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_incompleteButSized Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_incompleteButMapped Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_completeEvaluatedNotAutoRun Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isSimulationChanged Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isInStopping Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isOnOffButtonCanBeUsed Value=&amp;quot;true&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isResetDashboardButLeaveItOn Value=&amp;quot;true&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;/Flags&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;/Root&amp;amp;gt;&amp;lt;/Item&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Item Type=&amp;quot;AspenTech.ActivationDashboard.EnergyAnalysis.DashboardItem&amp;quot;&amp;gt;&amp;amp;lt;!--This is the current state of Energy Analysis Dashboard--&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;Root&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;IsExpanded&amp;amp;gt;false&amp;amp;lt;/IsExpanded&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;OnOff&amp;amp;gt;Off&amp;amp;lt;/OnOff&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;Status&amp;amp;gt;NotReady&amp;amp;lt;/Status&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;PUS&amp;amp;gt;&amp;amp;lt;/PUS&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;Percent&amp;amp;gt;&amp;amp;lt;/Percent&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;Units&amp;amp;gt;MW&amp;amp;lt;/Units&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;/Root&amp;amp;gt;&amp;lt;/Item&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Item Type=&amp;quot;AspenTech.ActivationDashboard.EdrActivation.DashboardItem&amp;quot;&amp;gt;&amp;amp;lt;EDR&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;IsShowModelStatus&amp;amp;gt;false&amp;amp;lt;/IsShowModelStatus&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;IsShowRiskStatus&amp;amp;gt;false&amp;amp;lt;/IsShowRiskStatus&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;IsShowLegend&amp;amp;gt;false&amp;amp;lt;/IsShowLegend&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;DetailCount&amp;amp;gt;0&amp;amp;lt;/DetailCount&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;/EDR&amp;amp;gt;&amp;lt;/Item&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Item Type=&amp;quot;AspenTech.ActivationDashboard.GHGEmission.DashboardItem&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;&amp;lt;/DashboardPanel&amp;gt;" Layout="&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;utf-8&amp;quot;?&amp;gt;&amp;#xD;&amp;#xA;&amp;lt;xamDockManager version=&amp;quot;21.1.20211.27&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;contentPanes&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;FlowsheetScreenFactory&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T19:43:42.3924063Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen6&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T19:42:06.97583Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen9&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T19:36:19.7416002Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;ControlPanelScreenFactory&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T19:36:11.215295Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen7&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T19:32:05.00648Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;ModelLibraryScreenFactoryKey&amp;quot; location=&amp;quot;DockedBottom&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T19:30:34.0928739Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen8&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T19:13:20.8252189Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen4&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T19:00:57.5061283Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen2&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T18:35:53.9968686Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen5&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T18:35:19.5533028Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen3&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T18:22:47.3136152Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen1&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T18:17:25.4151441Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;/contentPanes&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;panes&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;splitPane name=&amp;quot;Zca047a26f56d4d94af98eaba6f988e8e&amp;quot; splitterOrientation=&amp;quot;Vertical&amp;quot; location=&amp;quot;DockedBottom&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;      &amp;lt;contentPane name=&amp;quot;ModelLibraryScreenFactoryKey&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;/splitPane&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;/panes&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;documents splitterOrientation=&amp;quot;Vertical&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;splitPane name=&amp;quot;Z1ad80600a88b43a88dcc5b81be267ca5&amp;quot; splitterOrientation=&amp;quot;Vertical&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;      &amp;lt;tabGroup name=&amp;quot;Z92cfe30acd2a448b8e9be6c52e8ed217&amp;quot; selectedIndex=&amp;quot;7&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen7&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;ControlPanelScreenFactory&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen6&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen9&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen8&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen1&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen2&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;FlowsheetScreenFactory&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen3&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen4&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen5&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;      &amp;lt;/tabGroup&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;/splitPane&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;/documents&amp;gt;&amp;#xD;&amp;#xA;&amp;lt;/xamDockManager&amp;gt;" NavigationGroupToSelect="Simulation" IsNavigationPaneMinimized="False" IsRibbonMinimized="False"&gt;&lt;ShellWorkspace.Screens&gt;&lt;WorkspaceScreenData PaneName="FlowsheetScreenFactory" ScreenFactoryKey="FlowsheetScreenFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapi:StringScreenSubject subject="" fatherNodePath="{assembly:Null}" NavigationGroupKey="Simulation" /&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;ScreenState Zoom="1.010001" /&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen6" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Results Summary.Streams" NavigationGroupKey="Simulation"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMStreamSum.MMStreamSum_Summar" FormKey="Results Summary.Streams" Header="Results Summary - Streams" ResultsOnly="True" PathKey="Top.appModelV8.Results Summary"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="id"&gt;Results Summary&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Results Summary&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule ContextPath="Top.appModelV8.Results Summary"&gt;&lt;apmab:ApwnPlotwizardRule.ProgId&gt;&lt;s:String&gt;WpfPLDISCURVES.RibbonPlotWizardMgr&lt;/s:String&gt;&lt;/apmab:ApwnPlotwizardRule.ProgId&gt;&lt;/apmab:ApwnPlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState FormSettings="&amp;lt;PageSettings&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting&amp;gt;&amp;amp;lt;srcSettings StreamIds=&amp;quot;&amp;quot; TemplateName=&amp;quot;Full&amp;quot;&amp;amp;gt;&amp;amp;lt;TFFTable&amp;amp;gt;&amp;amp;lt;GeneralOptions&amp;amp;gt;Description,SourceAndDestination,StreamClass,MaximumErrorTolerance,CostFlow,PhaseLabel,ComponentAttributes,ParticleSizeDistributions,Temperature,Pressure,MolarVaporFraction,MolarLiquidFraction,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarDensity,MassVaporFraction,MassLiquidFraction,MassSolidFraction,MassEnthalpy,MassEntropy,MassDensity,EnthalpyFlow,AverageMolecularWeight,BatchProperties&amp;amp;lt;/GeneralOptions&amp;amp;gt;&amp;amp;lt;ScopeOptions&amp;amp;gt;PhasesForMixedSubstream,TotalStream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFractions,VolumeFlows&amp;amp;lt;/ScopeOptions&amp;amp;gt;&amp;amp;lt;Properties&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;TEMP&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;PRES&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;VFRAC&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;LFRAC&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;SFRAC&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MASSVFRA&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MASSLFRA&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MASSSFRA&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;HMX&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MASSHMX&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;SMX&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MASSSMX&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;RHOMX&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MASSRHOM&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;HFLMX&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MWMX&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MOLEFLOW&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MOLEFRAC&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MASSFLOW&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;MASSFRAC&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;StateConditionProperty&amp;quot; EngineName=&amp;quot;VOLFLMX&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;cmole_cycle&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;cmole_time&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;cmass_cycle&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;cmass_time&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;vol_cycle&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;vol_time&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;enth_cycle&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;enth_time&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;cycle_time&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;oper_time&amp;quot; /&amp;amp;gt;&amp;amp;lt;Property Type=&amp;quot;BatchProperty&amp;quot; EngineName=&amp;quot;ntrain&amp;quot; /&amp;amp;gt;&amp;amp;lt;/Properties&amp;amp;gt;&amp;amp;lt;/TFFTable&amp;amp;gt;&amp;amp;lt;/srcSettings&amp;amp;gt;&amp;lt;/Setting&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Setting /&amp;gt;&amp;#xD;&amp;#xA;&amp;lt;/PageSettings&amp;gt;"&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Results Summary" /&gt;&lt;cxv:CxvParameter Name="id" Value="Results Summary" /&gt;&lt;cxv:CxvParameter Name="main_summar" Value="Top.appModelV8" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen9" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Results Summary.Run Status" NavigationGroupKey="Simulation"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMRun_Stat.MMRun_Status" FormKey="Results Summary.Run Status" Header="Results Summary - Run Status" ResultsOnly="True" PathKey="Top.appModelV8.Results Summary"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="extra_message_path"&gt;Run-Status&lt;/s:String&gt;&lt;s:String assembly:Key="id"&gt;Results Summary&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Results Summary&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule ContextPath="Top.appModelV8.Results Summary" /&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="extra_message_path" Value="Run-Status" /&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Results Summary" /&gt;&lt;cxv:CxvParameter Name="id" Value="Results Summary" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;cxv:CxvParameter Name="ParamVersionLabel" Value="Aspen Plus Version" /&gt;&lt;cxv:CxvParameter Name="selected_tab" Value="tabStatus1" /&gt;&lt;cxv:CxvParameter Name="smain" Value="Top.appModelV8.Results Summary.Run-Status" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="ControlPanelScreenFactory" ScreenFactoryKey="ControlPanelScreenFactory"&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;apmas:ControlPanelScreenState IsConvergencePaneExpanded="False" SelectedWatchItem="Overall Max-Error/Tol" Messages="&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: COND     Model: HEATER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: B4       Model: CLCHNG&amp;#xD;&amp;#xA;t specifications ...&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      THE PAIR PARAMETERS FOR ELECNRTL OPTION SET HAS BEEN RETRIEVED FROM&amp;#xD;&amp;#xA;      DATABANK ENRTL-RK.&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      INFORMATION&amp;#xD;&amp;#xA;      PURE COMPONENT PARAMETERS FOR SOME COMPONENTS ARE RETRIEVED FROM&amp;#xD;&amp;#xA;      DATABANK ELECPURE. THESE PARAMETERS ARE USED WITH ELECNRTL METHOD.&amp;#xD;&amp;#xA;      UNLESS YOU ENTER YOUR OWN PARAMETERS IN PROP-DATA PARAGRAPHS.&amp;#xD;&amp;#xA;      PARAMETER VC RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER DGFORM RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER DHFORM RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER OMEGA RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER MW RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER PC RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER TC RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER ZC RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER RKTZRA RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER PLXANT RETRIEVED FOR COMPONENT WATER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER PLXANT RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER CPAQ0 RETRIEVED FOR COMPONENT SO4--&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER THRSWT(ELEMENT/3) RETRIEVED FOR COMPONENT H2SO4&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER CPAQ0 RETRIEVED FOR COMPONENT HSO4-&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;      PARAMETER THRSWT(ELEMENT/3) RETRIEVED FOR COMPONENT WATER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;  *   WARNING IN PHYSICAL PROPERTY SYSTEM&amp;#xD;&amp;#xA;      NRTL BINARY PARAMETERS FOR ALL COMPONENT PAIRS ARE ZERO,&amp;#xD;&amp;#xA;      YOUR RESULTS MAY NOT BE ACCURATE. PLEASE REVIEW AND PROVIDE BINARY&amp;#xD;&amp;#xA;      PARAMETERS AS APPROPRIATE.&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;  Flowsheet Analysis :&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA; Block $OLVER01 (Method: SECANT  ) has been defined to converge&amp;#xD;&amp;#xA;          specs : DEBITEV&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA; COMPUTATION ORDER FOR THE FLOWSHEET:&amp;#xD;&amp;#xA; $OLVER01 HEATER01 SEPAR01&amp;#xD;&amp;#xA; (RETURN $OLVER01)&amp;#xD;&amp;#xA; COND B4 CRSTLZER FILTRE LAVEUR FLASH2&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;-&amp;gt;Calculations begin ...&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: HEATER01 Model: HEATER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: SEPAR01  Model: FLASH2&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;&amp;gt; Beginning Convergence Loop $OLVER01 Method: SECANT&amp;#xD;&amp;#xA;  Converging specs: DEBITEV&amp;#xD;&amp;#xA;   1 vars not converged, Max Err/Tol   0.50802E+03&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: HEATER01 Model: HEATER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: SEPAR01  Model: FLASH2&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;&amp;gt; Loop $OLVER01 Method: SECANT       Iteration    2&amp;#xD;&amp;#xA;  Converging specs: DEBITEV&amp;#xD;&amp;#xA;   1 vars not converged, Max Err/Tol   0.42334E+05&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: HEATER01 Model: HEATER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: SEPAR01  Model: FLASH2&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;&amp;gt; Loop $OLVER01 Method: SECANT       Iteration    3&amp;#xD;&amp;#xA;  Converging specs: DEBITEV&amp;#xD;&amp;#xA;   1 vars not converged, Max Err/Tol  -0.49274E+02&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: HEATER01 Model: HEATER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: SEPAR01  Model: FLASH2&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;&amp;gt; Loop $OLVER01 Method: SECANT       Iteration    4&amp;#xD;&amp;#xA;  Converging specs: DEBITEV&amp;#xD;&amp;#xA;# Converged              Max Err/Tol  -0.87955E+00&amp;#xD;&amp;#xA;   Block: CRSTLZER Model: CRYSTALLIZER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: FILTRE   Model: FILTER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: LAVEUR   Model: SWASH&amp;#xD;&amp;#xA;  *   WARNING&amp;#xD;&amp;#xA;      LIQUID FLOW IS TOO SMALL FOR GIVEN L TO S RATIO.&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;   Block: FLASH2   Model: FLASH2&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;-&amp;gt;Generating block results ...&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;    Block: COND     Model: HEATER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;    Block: HEATER01 Model: HEATER&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;-&amp;gt;Simulation calculations completed ...&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;  ***  No Warnings were issued during Input Translation ***&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;               ***  Summary of Simulation Errors  ***&amp;#xD;&amp;#xA;&amp;#xD;&amp;#xA;                   Physical&amp;#xD;&amp;#xA;                   Property         System        Simulation&amp;#xD;&amp;#xA;  Terminal Errors      0               0               0&amp;#xD;&amp;#xA;    Severe Errors      0               0               0&amp;#xD;&amp;#xA;           Errors      0               0               0&amp;#xD;&amp;#xA;         Warnings      1               0               1&amp;#xD;&amp;#xA;" /&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen7" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Blocks.FLASH2" NavigationGroupKey="Simulation"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMFLASH2.MMFLASH2_INPUT" FormKey="Blocks.FLASH2" Header="FLASH2 (Flash2)" ResultsOnly="False" PathKey="Top.appModelV8.Blocks.FLASH2"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="id"&gt;FLASH2&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Blocks.FLASH2&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule IsHierarchy="True" ContextPath="Top.appModelV8.Blocks.FLASH2"&gt;&lt;apmab:ApwnPlotwizardRule.ProgId&gt;&lt;s:String&gt;WpfPLSOLID.RibbonPlotWizardMgr&lt;/s:String&gt;&lt;/apmab:ApwnPlotwizardRule.ProgId&gt;&lt;/apmab:ApwnPlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Blocks.FLASH2" /&gt;&lt;cxv:CxvParameter Name="id" Value="FLASH2" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;cxv:CxvParameter Name="SpecOpt2" Value="Pressure" /&gt;&lt;cxv:CxvParameter Name="SpecOpt1" Value="Temperature" /&gt;&lt;cxv:CxvParameter Name="selected_tab" Value="tab0" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="ModelLibraryScreenFactoryKey" ScreenFactoryKey="ModelLibraryScreenFactoryKey"&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;ScreenState /&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen8" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Results Summary" NavigationGroupKey="Simulation"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMRun_Stat.MMRun_Status" FormKey="Results Summary" Header="Results Summary" ResultsOnly="False" PathKey="Top.appModelV8.Results Summary"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="extra_message_path"&gt;Run-Status&lt;/s:String&gt;&lt;s:String assembly:Key="id"&gt;Results Summary&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Results Summary&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule ContextPath="Top.appModelV8.Results Summary" /&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="extra_message_path" Value="Run-Status" /&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Results Summary" /&gt;&lt;cxv:CxvParameter Name="id" Value="Results Summary" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;cxv:CxvParameter Name="ParamVersionLabel" Value="Aspen Plus Version" /&gt;&lt;cxv:CxvParameter Name="smain" Value="Top.appModelV8.Results Summary.Run-Status" /&gt;&lt;cxv:CxvParameter Name="selected_tab" Value="tabStatus1" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen4" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Blocks.CRSTLZER" NavigationGroupKey="Simulation"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMCRYST.MMCRYST_SETUP" FormKey="Blocks.CRSTLZER" Header="CRSTLZER (Crystallizer)" ResultsOnly="False" PathKey="Top.appModelV8.Blocks.CRSTLZER"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="id"&gt;CRSTLZER&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Blocks.CRSTLZER&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule IsHierarchy="True" ContextPath="Top.appModelV8.Blocks.CRSTLZER"&gt;&lt;apmab:ApwnPlotwizardRule.ProgId&gt;&lt;s:String&gt;WpfPLSOLID.RibbonPlotWizardMgr&lt;/s:String&gt;&lt;/apmab:ApwnPlotwizardRule.ProgId&gt;&lt;/apmab:ApwnPlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Blocks.CRSTLZER" /&gt;&lt;cxv:CxvParameter Name="id" Value="CRSTLZER" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;cxv:CxvParameter Name="selected_tab" Value="tab1" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen2" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Flowsheet" NavigationGroupKey="Simulation"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMFlowshForm.MMFlowsh_ObjMan" FormKey="Flowsheet" Header="Flowsheet" ResultsOnly="False" PathKey="Top.appModelV8.Flowsheet"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="id"&gt;Section&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Flowsheet.Section&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule ContextPath="Top.appModelV8.Flowsheet" /&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Flowsheet.Section" /&gt;&lt;cxv:CxvParameter Name="id" Value="Section" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen5" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Blocks.CRSTLZER.Setup" NavigationGroupKey="Simulation"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMCRYST.MMCRYST_SETUP" FormKey="Blocks.CRSTLZER.Setup" Header="CRSTLZER (Crystallizer) - Setup" ResultsOnly="False" PathKey="Top.appModelV8.Blocks.CRSTLZER"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="id"&gt;CRSTLZER&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Blocks.CRSTLZER&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule IsHierarchy="True" ContextPath="Top.appModelV8.Blocks.CRSTLZER"&gt;&lt;apmab:ApwnPlotwizardRule.ProgId&gt;&lt;s:String&gt;WpfPLSOLID.RibbonPlotWizardMgr&lt;/s:String&gt;&lt;/apmab:ApwnPlotwizardRule.ProgId&gt;&lt;/apmab:ApwnPlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Blocks.CRSTLZER" /&gt;&lt;cxv:CxvParameter Name="id" Value="CRSTLZER" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;cxv:CxvParameter Name="SUBDISTID2" Value="1" /&gt;&lt;cxv:CxvParameter Name="SpecOptAll2" Value="Standard deviation" /&gt;&lt;cxv:CxvParameter Name="SpecOptAll1" Value="D63" /&gt;&lt;cxv:CxvParameter Name="selected_tab" Value="tab5" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen3" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Setup" NavigationGroupKey="Simulation"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMSetup.MMSetup_Setup" FormKey="Setup" Header="Setup" ResultsOnly="False" PathKey="Top.appModelV8.Setup"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="id"&gt;Setup&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Setup&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule ContextPath="Top.appModelV8.Setup" /&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Setup" /&gt;&lt;cxv:CxvParameter Name="id" Value="Setup" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Main.Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Main.Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;cxv:CxvParameter Name="NotNeedName" Value="NotNull" /&gt;&lt;cxv:CxvParameter Name="NotNeedType" Value="NotNull" /&gt;&lt;cxv:CxvParameter Name="selected_tab" Value="tab0" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen1" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Dynamic Configuration" NavigationGroupKey="Simulation"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMDynOption.MMDynOption_Dyopti" FormKey="Dynamic Configuration" Header="Dynamic Configuration" ResultsOnly="False" PathKey="Top.appModelV8.Dynamic Configuration"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="id"&gt;Dynamic Options&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Dynamic Configuration.Dynamic Options&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule ContextPath="Top.appModelV8.Dynamic Configuration" /&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Dynamic Configuration.Dynamic Options" /&gt;&lt;cxv:CxvParameter Name="id" Value="Dynamic Options" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;cxv:CxvParameter Name="NotNeedName" Value="NotNull" /&gt;&lt;cxv:CxvParameter Name="NotNeedType" Value="NotNull" /&gt;&lt;cxv:CxvParameter Name="selected_tab" Value="tab0" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;/ShellWorkspace.Screens&gt;&lt;/ShellWorkspace&gt;&lt;/CommonShellSettings.CurrentWorkspace&gt;&lt;CommonShellSettings.SavedWorkspaces&gt;&lt;ShellWorkspaceFolder /&gt;&lt;/CommonShellSettings.SavedWorkspaces&gt;&lt;CommonShellSettings.NavigatorGroupWorkspaces&gt;&lt;ShellWorkspace Name="Properties" Layout="&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;utf-8&amp;quot;?&amp;gt;&amp;#xA;&amp;lt;xamDockManager version=&amp;quot;21.1.20211.27&amp;quot;&amp;gt;&amp;#xA;  &amp;lt;contentPanes&amp;gt;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen1&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2026-12-16T19:23:01.8349597Z&amp;quot; /&amp;gt;&amp;#xA;  &amp;lt;/contentPanes&amp;gt;&amp;#xA;  &amp;lt;documents splitterOrientation=&amp;quot;Vertical&amp;quot;&amp;gt;&amp;#xA;    &amp;lt;splitPane name=&amp;quot;Z9cc9e94650db4ebca5c284c6d867cf53&amp;quot; splitterOrientation=&amp;quot;Vertical&amp;quot;&amp;gt;&amp;#xA;      &amp;lt;tabGroup name=&amp;quot;Z905971520ce041cdb1e2850722ed5160&amp;quot; selectedIndex=&amp;quot;0&amp;quot;&amp;gt;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen1&amp;quot; /&amp;gt;&amp;#xA;      &amp;lt;/tabGroup&amp;gt;&amp;#xA;    &amp;lt;/splitPane&amp;gt;&amp;#xA;  &amp;lt;/documents&amp;gt;&amp;#xA;&amp;lt;/xamDockManager&amp;gt;" NavigationGroupToSelect="Properties" IsNavigationPaneMinimized="False" IsRibbonMinimized="False"&gt;&lt;ShellWorkspace.Screens&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen1" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Components.Specifications" NavigationGroupKey="Properties"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMCOMP_SPEC.MMCOMP_SPEC_INPUT" FormKey="Components.Specifications" Header="Components - Specifications" ResultsOnly="False" PathKey="Top.appModelV8.Components.Specifications"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="id"&gt;Specifications&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Components.Specifications&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule ContextPath="Top.appModelV8.Components.Specifications" /&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Components.Specifications" /&gt;&lt;cxv:CxvParameter Name="id" Value="Specifications" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;cxv:CxvParameter Name="NotNeedName" Value="NotNull" /&gt;&lt;cxv:CxvParameter Name="NotNeedType" Value="NotNull" /&gt;&lt;cxv:CxvParameter Name="selected_tab" Value="tab0" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;/ShellWorkspace.Screens&gt;&lt;/ShellWorkspace&gt;&lt;/CommonShellSettings.NavigatorGroupWorkspaces&gt;&lt;/CommonShellSettings&gt;</CommonShellSettings></FileRootSettings>
+$_END_APWNSHELL_SETTINGS
+#
+PFSVData
+# of PFS Objects = 26
+SIZE -7.24416 8.85814 -1.7 1.975
+BLOCK
+ID: SEPAR01
+Version: 1
+ICON: "V-DRUM1"
+Flag 0
+Section GLOBAL
+At -3.500000 0.800000
+Label At 0.830000 0.377000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: DEBITEV
+Version: 1
+ICON: "BLOCK"
+Flag 0
+Section 
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: COND
+Version: 1
+ICON: "HEATER"
+Flag 0
+Section GLOBAL
+At -1.700000 1.750000
+Label At 0.750000 0.150000
+Annotation At -0.225000 -0.325000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: CRSTLZER
+Version: 1
+ICON: "ICON1"
+Flag 0
+Section GLOBAL
+At -1.450000 0.050000
+Label At 0.000000 0.000000
+Annotation At -0.900000 -0.850000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: FILTRE
+Version: 1
+ICON: "ROTARY"
+Flag 0
+Section GLOBAL
+At 0.400000 -0.200000
+Label At 0.600000 0.300000
+Annotation At -0.375000 -0.550000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: HEATER01
+Version: 1
+ICON: "HEATER"
+Flag 0
+Section GLOBAL
+At -6.050000 0.800000
+Label At 0.750000 0.150000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: LAVEUR
+Version: 1
+ICON: "icon1"
+Flag 0
+Section GLOBAL
+At 3.450000 -0.150000
+Label At 0.600000 0.525000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: B4
+Version: 1
+ICON: "ICON1"
+Flag 0
+Section GLOBAL
+At -3.100000 -1.300000
+Label At 0.000000 0.300000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: FLASH2
+Version: 1
+ICON: "V-DRUM1"
+Flag 0
+Section GLOBAL
+At 5.950000 -0.800000
+Label At 0.830000 0.377000
+Scale 1.353173 Modifier 0
+STREAM
+ID: VAPEUR
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 0
+At -2.844891 1.754535
+Label At 0.032680 0.000000
+ROUTE 0 0
+r r -2.844891 1.754535 0
+x y -3.500266 1.754535 0
+y y -3.500266 1.299784 0
+t u -3.500266 1.199784 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -2.844891 1.754535 0
+x x -2.124156 1.754535 0
+y x -2.124156 1.749267 0
+x x -2.024156 1.749267 0
+t l -1.924156 1.749267 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: CONCENT
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 0
+At -3.525000 -0.537500
+Label At 0.000000 0.326786
+ROUTE 0 0
+r r -3.525000 -0.537500 0
+y x -3.525000 0.225000 0
+x y -3.500266 0.225000 0
+y 0 -3.500266 0.301997 0
+t d -3.500266 0.401997 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -3.525000 -0.537500 0
+y 0 -3.525000 -1.300000 0
+x x -3.450000 -1.300000 0
+t l -3.350000 -1.300000 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: ALIM
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 1
+At -7.244163 0.792147
+Label At 0.309582 0.000000
+ROUTE 0 0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -7.244163 0.792147 0
+x x -6.625000 0.792147 0
+y y -6.625000 0.799267 0
+x x -6.474156 0.799267 0
+t l -6.274157 0.799267 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: LIQ+SOL
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 0
+At -0.364543 0.075000
+Label At 0.000000 0.000000
+ROUTE 0 0
+r r -0.364543 0.075000 0
+x y -0.924999 0.075000 0
+y 0 -0.924999 -0.148890 0
+x 0 -0.996372 -0.148890 0
+t r -1.096372 -0.148890 0
+$ D 0.353468 0.452138
+$ C 0.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -0.364543 0.075000 0
+x y 0.195913 0.075000 0
+y y 0.195913 -0.003622 0
+t u 0.195913 -0.103622 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: CRISTALS
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 0
+At 2.166930 0.675000
+Label At -0.667434 0.000000
+ROUTE 0 0
+r r 2.166930 0.675000 0
+x y 1.050000 0.675000 0
+y 0 1.050000 -0.226313 0
+x 0 0.976505 -0.226313 0
+t r 0.776505 -0.226313 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r 2.166930 0.675000 0
+x 0 3.283860 0.675000 0
+y y 3.283860 0.533240 0
+t u 3.283860 0.333240 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: LIQUIDE
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 2
+At 0.399608 -1.146267
+Label At 0.000000 0.148134
+ROUTE 0 0
+r u 0.399608 -1.146267 0
+y x 0.399608 -0.850000 0
+x y 0.401859 -0.850000 0
+y 0 0.401859 -0.776859 0
+t d 0.401859 -0.576859 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: EAUREC
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 2
+At -0.054003 1.754526
+Label At -0.360498 0.000000
+ROUTE 0 0
+r l -0.054003 1.754526 0
+x y -0.775000 1.754526 0
+y x -0.775000 1.749267 0
+x 0 -1.277077 1.749267 0
+t r -1.477077 1.749267 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: L-CHAUFF
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 0
+At -4.824536 0.805895
+Label At 0.273723 0.000000
+ROUTE 0 0
+r r -4.824536 0.805895 0
+x x -5.753284 0.805895 0
+y x -5.753284 0.855914 0
+t r -5.853284 0.855914 0
+$ D -0.026206 0.056647
+$ C 0.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -4.824536 0.805895 0
+x x -4.372894 0.805895 0
+y y -4.372894 0.799110 0
+x x -3.849575 0.799110 0
+t l -3.749575 0.799110 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: L-LAVAGE
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 1
+At 1.806566 -0.155089
+Label At 1.416814 0.004489
+ROUTE 0 0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r 1.806566 -0.155089 0
+x x 2.500000 -0.155089 0
+y y 2.500000 -0.150600 0
+x x 3.023380 -0.150600 0
+t l 3.223380 -0.150600 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: CRIS-LAV
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 0
+At 4.120189 -0.809552
+Label At 0.437722 0.000000
+ROUTE 0 0
+r r 4.120189 -0.809552 0
+x y 3.603540 -0.809552 0
+y 0 3.603540 -0.730120 0
+t d 3.603540 -0.630120 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r 4.120189 -0.809552 0
+x x 5.512282 -0.809552 0
+y x 5.512282 -0.801205 0
+t l 5.612282 -0.801205 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: LIQUIDLV
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 2
+At 4.807141 1.695565
+Label At -0.582140 -0.323386
+ROUTE 0 0
+r l 4.807141 1.695565 0
+x y 4.225000 1.695565 0
+y x 4.225000 -0.154920 0
+x 0 3.881300 -0.154920 0
+t r 3.681300 -0.154920 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: CRISTSEC
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 2
+At 8.858145 -1.113496
+Label At -1.140406 -0.586504
+ROUTE 0 0
+r l 8.858145 -1.113496 0
+x x 8.575000 -1.113496 0
+y x 8.575000 -1.700000 0
+x y 5.949640 -1.700000 0
+y 0 5.949640 -1.538567 0
+t d 5.949640 -1.338567 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: CONC-MX
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 0
+At -2.528545 -0.953905
+Label At 0.000000 0.053767
+ROUTE 0 0
+r r -2.528545 -0.953905 0
+y x -2.528545 -1.300000 0
+x x -2.800000 -1.300000 0
+t r -2.850000 -1.300000 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -2.528545 -0.953905 0
+y y -2.528545 -0.601028 0
+x x -2.251004 -0.601028 0
+t l -2.201004 -0.601028 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: VAP-SEC
+Version: 2
+Flag 0
+TYPE 0 TERMINAL 2
+At 8.303893 0.853202
+Label At -1.177127 0.000000
+ROUTE 0 0
+r l 8.303893 0.853202 0
+x y 5.949640 0.853202 0
+y 0 5.949640 -0.059023 0
+t u 5.949640 -0.259023 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: DEBITEV-IMPORT.VAPEUR
+Version: 2
+DisplayName: "DEBITEV"
+Flag 0
+TYPE 0 TERMINAL 0
+At -1.718606 1.350000
+Label At 1.093606 -1.154605
+ROUTE 0 0
+r r -1.718606 1.350000 0
+x y -2.812211 1.350000 0
+t d -2.812211 1.533857 0
+$ D 0.000000 -0.220678
+$ C 0.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -1.718606 1.350000 0
+x x -0.625000 1.350000 0
+y x -0.625000 0.000000 0
+t l -0.450000 0.000000 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: DEBITEV-EXPORT.HEATER01
+Version: 2
+DisplayName: "DEBITEV"
+Flag 0
+TYPE 0 TERMINAL 0
+At -2.875000 1.999999
+Label At 0.000000 0.000000
+ROUTE 0 0
+r r -2.875000 1.999999 0
+x y 0.800000 1.999999 0
+y 0 0.800000 0.000000 0
+x 0 0.650000 0.000000 0
+t r 0.450000 0.000000 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -2.875000 1.999999 0
+x x -6.550000 1.999999 0
+y x -6.550000 0.800000 0
+x x -6.475000 0.800000 0
+t l -6.275000 0.800000 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+LEGEND
+Version: 2
+Dim: -6.37809 -1.51124 -5.39841 -1.7003
+Size: 0.0179675
+Font: 1 0 =
+# of PFS Objects = 0
+VIEWPORT -11.040209 18.246843 3.887602 -5.707052
+LAYOUT
+TableFormat 1
+Pages 1 1 1 1
+PAGESETUP
+PAPERSIZE 
+PAPERSOURCE 
+ORIENTATION -1
+PRINTPAGENO 1 1
+LEFTMARGIN 0.5"
+RIGHTMARGIN 0.5"
+TOPMARGIN 0.5"
+BOTTOMMARGIN 0.5"
+VISIBILITY 0.030000
+PFDFLAG 255 255
+PFDMODE 0
+SCALE 0.017968
+$_ADS_FILE
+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
+$_END_ADS_FILE
