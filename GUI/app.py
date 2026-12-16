@@ -177,5 +177,3 @@ with tab_aspen:
         {"Bloc / courant": "Thermodynamique", "Spécification Aspen": "ELECNRTL avec chimie globale"},
     ])
     st.dataframe(cas_aspen, width="stretch", hide_index=True)
-    st.info("À vérifier : après évaporation, le bilan nominal donne 150 kg/h de H₃BO₃ pour 440 kg/h d'eau, soit 34,1 g/100 g d'eau. Le profil indique 23,7 g/100 g à 80 °C; une sursaturation en amont du cristalliseur est possible selon la sortie de B4.")
-    st.warning("L'application n'appelle pas Aspen et ne reproduit pas ELECNRTL, le filtre, le lavage ou le flash de séchage. Les chiffres présentés sont des résultats Python simplifiés; ils ne valident pas le produit Aspen. Le flash à 110 °C ne garantit pas à lui seul du H₃BO₃ sec.")
