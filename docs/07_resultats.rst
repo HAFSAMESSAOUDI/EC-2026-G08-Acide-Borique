@@ -1,5 +1,5 @@
 Résultats et comparaison Aspen Plus/Python
-=====================================
+==========================================
 
 Comparer les modèles sur des scénarios identiques. Définir les indicateurs :
 rendement, pureté, consommation énergétique, récupération d'eau, productivité
