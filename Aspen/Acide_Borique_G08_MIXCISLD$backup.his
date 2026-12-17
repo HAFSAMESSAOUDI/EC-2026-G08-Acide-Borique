@@ -1,0 +1,1075 @@
+
+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +
+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +
+ + +                                                                         + +
+ + +                      ASPEN PLUS CALCULATION HISTORY                     + +
+ + +                                                                         + +
+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +
+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +
+
+ ASPEN PLUS IS A TRADEMARK OF           HOTLINE:
+ ASPEN TECHNOLOGY, INC.                 U.S.A. 888/996-7100
+ 781/221-6400                           EUROPE (44) 1189-226555
+
+ PLATFORM: WIN-X64                                       DECEMBER 16, 2026   
+ VERSION: 40.0   Build 359                               WEDNESDAY   
+ INSTALLATION:                                           11:35:25 P.M.       
+
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+
+      ASPEN PLUS (R) IS A PROPRIETARY PRODUCT OF ASPEN TECHNOLOGY, INC.
+      (ASPENTECH), AND MAY BE USED ONLY UNDER AGREEMENT WITH ASPENTECH.
+      RESTRICTED RIGHTS LEGEND:  USE, REPRODUCTION, OR DISCLOSURE BY THE
+      U.S. GOVERNMENT IS SUBJECT TO RESTRICTIONS SET FORTH IN 
+      (i) FAR 52.227-14, Alt. III, (ii) FAR 52.227-19, (iii) DFARS 
+      252.227-7013(c)(1)(ii), or (iv) THE ACCOMPANYING LICENSE AGREEMENT,
+      AS APPLICABLE. FOR PURPOSES OF THE FAR, THIS SOFTWARE SHALL BE DEEMED
+      TO BE "UNPUBLISHED" AND LICENSED WITH DISCLOSURE PROHIBITIONS.
+      CONTRACTOR/SUBCONTRACTOR: ASPEN TECHNOLOGY, INC. 20 CROSBY DRIVE,
+      BEDFORD, MA 01730.
+ *** INPUT SUMMARY ***
+
+ >>CURRENT RUN
+
+   ORIGINAL RUN                           DECEMBER 16, 2026   
+   11:35:25 P.M.                          WEDNESDAY   
+   INPUT FILE: _3221jun.inm
+   RUN ID : _3221jun
+          1    ;
+          2    ;Input file created by Aspen Plus Rel. 40.0 at 23:35:21 Wed Dec 16, 2026
+          3    ;Directory C:\Users\hamxax\Desktop\S5  Runid ACIDE_BORIQUE_G08_MIXCISLD$BACKUP
+          4    ;
+          5
+          6
+          7    DYNAMICS
+          8        DYNAMICS RESULTS=ON
+          9
+         10    IN-UNITS MET VOLUME-FLOW='cum/hr' ENTHALPY-FLO='Gcal/hr'  &
+         11            HEAT-TRANS-C='kcal/hr-sqm-K' PRESSURE=bar TEMPERATURE=C  &
+         12            VOLUME=cum DELTA-T=C HEAD=meter MASS-DENSITY='kg/cum'  &
+         13            MOLE-ENTHALP='kcal/mol' MASS-ENTHALP='kcal/kg'  &
+         14            MOLE-VOLUME='cum/kmol' HEAT=Gcal MOLE-CONC='mol/l'  &
+         15            PDROP=bar SHORT-LENGTH=mm
+         16
+         17    DEF-STREAMS MIXCISLD ALL
+         18
+         19    MODEL-OPTION
+         20
+         21    DESCRIPTION "
+         22        Chemical Simulation with Metric Units :
+         23        C, bar, kg/hr, kmol/hr, Gcal/hr, cum/hr.
+         24
+         25        Property Method: NRTL
+         26
+         27        Flow basis for input: Mole
+         28
+         29        Stream report composition: Mole flow
+         30        "
+         31
+         32    DATABANKS 'APV140 ASPENPCD' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' &
+         33             / 'APV140 INORGANIC' / 'APESV140 AP-EOS' /  &
+         34            'NISTV140 NIST-TRC' / 'APV140 PURE40'
+         35
+         36    PROP-SOURCES 'APV140 ASPENPCD' / 'APV140 AQUEOUS' /  &
+         37            'APV140 SOLIDS' / 'APV140 INORGANIC' / 'APESV140 AP-EOS' &
+         38             / 'NISTV140 NIST-TRC' / 'APV140 PURE40'
+         39
+         40    COMPONENTS
+         41        WATER H2O /
+         42        HYDRO-01 H3BO3 /
+         43        SODIU-01 NA2SO4 /
+         44        H3O+ H3O+ /
+         45        NA+ NA+ /
+         46        H2SO4 H2SO4 /
+         47        HSO4- HSO4- /
+         48        OH- OH- /
+         49        SO4-- SO4-2 /
+         50        HYDRO-02 H3BO3 /
+         51        "B(OH)-01" "B(OH)4-"
+         52
+         53    CISOLID-COMPS HYDRO-01
+         54
+         55    MOIST-COMPS WATER
+         56
+         57    SOLVE
+         58        RUN-MODE MODE=SIM
+         59
+         60    CHEMISTRY GLOBAL
+         61        PARAM GAMMA-BASIS=UNSYMMETRIC
+         62        DISS SODIU-01 SO4-- 1 / NA+ 2
+         63        STOIC 1 WATER -1 / HSO4- -1 / H3O+ 1 / SO4-- 1
+         64        STOIC 2 H2SO4 -1 / WATER -1 / H3O+ 1 / HSO4- 1
+         65        STOIC 3 WATER -2 / OH- 1 / H3O+ 1
+         66        STOIC 4 HYDRO-01 -1. / WATER -2. / "B(OH)-01" 1. /  &
+         67            H3O+ 1.
+         68        K-STOIC 3 A=132.89888 B=-13445.900391 C=-22.477301 D=0
+         69
+         70    FLOWSHEET
+         71        BLOCK SEPAR01 IN=L-CHAUFF OUT=VAPEUR CONCENT
+         72        BLOCK COND IN=VAPEUR OUT=EAUREC
+         73        BLOCK CRSTLZER IN=CONCENT OUT=LIQ+SOL
+         74        BLOCK FILTRE IN=LIQ+SOL OUT=LIQUIDE CRISTALS
+         75        BLOCK HEATER01 IN=ALIM OUT=L-CHAUFF
+         76        BLOCK LAVEUR IN=CRISTALS L-LAVAGE OUT=CRIS-LAV LIQUIDLV
+         77        BLOCK SECHEUR IN=CRIS-LAV OUT=CRISTSEC
+         78
+         79    PROPERTIES ELECNRTL CHEMISTRY=GLOBAL TRUE-COMPS=YES
+         80        PROPERTIES NRTL
+         81
+         82    PROP-DATA HOCETA-1
+         83        IN-UNITS MET VOLUME-FLOW='cum/hr' ENTHALPY-FLO='Gcal/hr'  &
+         84            HEAT-TRANS-C='kcal/hr-sqm-K' PRESSURE=bar TEMPERATURE=C  &
+         85            VOLUME=cum DELTA-T=C HEAD=meter MASS-DENSITY='kg/cum'  &
+         86            MOLE-ENTHALP='kcal/mol' MASS-ENTHALP='kcal/kg'  &
+         87            MOLE-VOLUME='cum/kmol' HEAT=Gcal MOLE-CONC='mol/l'  &
+         88            PDROP=bar SHORT-LENGTH=mm
+         89        PROP-LIST HOCETA
+         90        BPVAL WATER WATER 1.700000000
+         91
+         92    PROP-DATA VLCLK-1
+         93        IN-UNITS MET VOLUME-FLOW='cum/hr' ENTHALPY-FLO='Gcal/hr'  &
+         94            HEAT-TRANS-C='kcal/hr-sqm-K' PRESSURE=bar TEMPERATURE=C  &
+         95            VOLUME=cum DELTA-T=C HEAD=meter MASS-DENSITY='kg/cum'  &
+         96            MOLE-ENTHALP='kcal/mol' MASS-ENTHALP='kcal/kg'  &
+         97            MOLE-VOLUME='cum/kmol' HEAT=Gcal MOLE-CONC='mol/l'  &
+         98            PDROP=bar SHORT-LENGTH=mm
+         99        PROP-LIST VLCLK
+        100        BPVAL H3O+ HSO4- .0548039500 .0202434700
+        101        BPVAL NA+ OH- -.0137942000 .0729209000
+        102        BPVAL NA+ SO4-- 8.67552700E-3 .1232671000
+        103
+        104    PROP-DATA GMELCC-1
+        105        IN-UNITS MET VOLUME-FLOW='cum/hr' ENTHALPY-FLO='Gcal/hr'  &
+        106            HEAT-TRANS-C='kcal/hr-sqm-K' PRESSURE=bar TEMPERATURE=C  &
+        107            VOLUME=cum DELTA-T=C HEAD=meter MASS-DENSITY='kg/cum'  &
+        108            MOLE-ENTHALP='kcal/mol' MASS-ENTHALP='kcal/kg'  &
+        109            MOLE-VOLUME='cum/kmol' HEAT=Gcal MOLE-CONC='mol/l'  &
+        110            PDROP=bar SHORT-LENGTH=mm
+        111        PROP-LIST GMELCC
+        112        PPVAL WATER ( H3O+ HSO4- ) 6.362000000
+        113        PPVAL ( H3O+ HSO4- ) WATER -3.749000000
+        114        PPVAL WATER ( H3O+ OH- ) 8.045000000
+        115        PPVAL ( H3O+ OH- ) WATER -4.072000000
+        116        PPVAL WATER ( H3O+ SO4-- ) 8.000000000
+        117        PPVAL ( H3O+ SO4-- ) WATER -4.000000000
+        118        PPVAL WATER ( NA+ HSO4- ) 7.663000000
+        119        PPVAL ( NA+ HSO4- ) WATER -3.944000000
+        120        PPVAL WATER ( NA+ OH- ) 6.737997000
+        121        PPVAL ( NA+ OH- ) WATER -3.771221000
+        122        PPVAL WATER ( NA+ SO4-- ) 1.954500000
+        123        PPVAL ( NA+ SO4-- ) WATER -2.033257000
+        124        PPVAL H2SO4 ( H3O+ HSO4- ) 12.99200000
+        125        PPVAL ( H3O+ HSO4- ) H2SO4 -2.981000000
+        126        PPVAL H2SO4 ( H3O+ SO4-- ) 8.000000000
+        127        PPVAL ( H3O+ SO4-- ) H2SO4 -4.000000000
+        128        PPVAL ( NA+ OH- ) ( NA+ SO4-- ) 0.0
+        129        PPVAL ( NA+ SO4-- ) ( NA+ OH- ) 0.0
+        130
+        131    PROP-DATA GMELCD-1
+        132        IN-UNITS MET VOLUME-FLOW='cum/hr' ENTHALPY-FLO='Gcal/hr'  &
+        133            HEAT-TRANS-C='kcal/hr-sqm-K' PRESSURE=bar TEMPERATURE=C  &
+        134            VOLUME=cum DELTA-T=C HEAD=meter MASS-DENSITY='kg/cum'  &
+        135            MOLE-ENTHALP='kcal/mol' MASS-ENTHALP='kcal/kg'  &
+        136            MOLE-VOLUME='cum/kmol' HEAT=Gcal MOLE-CONC='mol/l'  &
+        137            PDROP=bar SHORT-LENGTH=mm
+        138        PROP-LIST GMELCD
+        139        PPVAL WATER ( H3O+ HSO4- ) 1958.200000
+        140        PPVAL ( H3O+ HSO4- ) WATER -583.2000000
+        141        PPVAL WATER ( H3O+ SO4-- ) 0.0
+        142        PPVAL ( H3O+ SO4-- ) WATER 0.0
+        143        PPVAL WATER ( NA+ OH- ) 1420.242000
+        144        PPVAL ( NA+ OH- ) WATER -471.8202000
+        145        PPVAL WATER ( NA+ SO4-- ) 1762.185000
+        146        PPVAL ( NA+ SO4-- ) WATER -537.9684000
+        147        PPVAL H2SO4 ( H3O+ HSO4- ) -1732.900000
+        148        PPVAL ( H3O+ HSO4- ) H2SO4 -162.3000000
+        149        PPVAL H2SO4 ( H3O+ SO4-- ) 0.0
+        150        PPVAL ( H3O+ SO4-- ) H2SO4 0.0
+        151        PPVAL ( NA+ OH- ) ( NA+ SO4-- ) 0.0
+        152        PPVAL ( NA+ SO4-- ) ( NA+ OH- ) 0.0
+        153
+        154    PROP-DATA GMELCE-1
+        155        IN-UNITS MET VOLUME-FLOW='cum/hr' ENTHALPY-FLO='Gcal/hr'  &
+        156            HEAT-TRANS-C='kcal/hr-sqm-K' PRESSURE=bar TEMPERATURE=C  &
+        157            VOLUME=cum DELTA-T=C HEAD=meter MASS-DENSITY='kg/cum'  &
+        158            MOLE-ENTHALP='kcal/mol' MASS-ENTHALP='kcal/kg'  &
+        159            MOLE-VOLUME='cum/kmol' HEAT=Gcal MOLE-CONC='mol/l'  &
+        160            PDROP=bar SHORT-LENGTH=mm
+        161        PROP-LIST GMELCE
+        162        PPVAL WATER ( H3O+ HSO4- ) -4.599000000
+        163        PPVAL ( H3O+ HSO4- ) WATER 4.472000000
+        164        PPVAL WATER ( NA+ OH- ) 3.013932000
+        165        PPVAL ( NA+ OH- ) WATER 2.136557000
+        166        PPVAL WATER ( NA+ SO4-- ) 7.552416000
+        167        PPVAL ( NA+ SO4-- ) WATER 6.91975000E-3
+        168        PPVAL H2SO4 ( H3O+ HSO4- ) -30.12600000
+        169        PPVAL ( H3O+ HSO4- ) H2SO4 .8060000000
+        170        PPVAL ( NA+ OH- ) ( NA+ SO4-- ) 0.0
+        171        PPVAL ( NA+ SO4-- ) ( NA+ OH- ) 0.0
+        172
+        173    PROP-DATA GMELCN-1
+        174        IN-UNITS MET VOLUME-FLOW='cum/hr' ENTHALPY-FLO='Gcal/hr'  &
+        175            HEAT-TRANS-C='kcal/hr-sqm-K' PRESSURE=bar TEMPERATURE=C  &
+        176            VOLUME=cum DELTA-T=C HEAD=meter MASS-DENSITY='kg/cum'  &
+        177            MOLE-ENTHALP='kcal/mol' MASS-ENTHALP='kcal/kg'  &
+        178            MOLE-VOLUME='cum/kmol' HEAT=Gcal MOLE-CONC='mol/l'  &
+        179            PDROP=bar SHORT-LENGTH=mm
+        180        PROP-LIST GMELCN
+        181        PPVAL WATER ( H3O+ HSO4- ) .2000000000
+        182        PPVAL WATER ( NA+ OH- ) .2000000000
+        183        PPVAL WATER ( NA+ SO4-- ) .2000000000
+        184        PPVAL H2SO4 ( H3O+ HSO4- ) .2000000000
+        185
+        186    DEF-STREAM-C MIXCISLD MIXED CISOLID CIPSD
+        187
+        188    DEF-STREAM-C MIXNCPSD MIXED
+        189
+        190    DEF-STREAMS MIXCISLD ALIM CONCENT CRIS-LAV CRISTALS CRISTSEC  &
+        191            EAUREC L-CHAUFF L-LAVAGE LIQ+SOL LIQUIDE LIQUIDLV  &
+        192            VAPEUR
+        193
+        194    DEF-STREAMS LOAD
+        195
+        196    STREAM ALIM
+        197        SUBSTREAM MIXED TEMP=80. PRES=1. <atm> MASS-FLOW=1000.
+        198        MASS-FRAC WATER 0.84 / HYDRO-01 0.15 / SODIU-01 0.01 /  &
+        199            HYDRO-02 0.
+        200
+        201    STREAM L-LAVAGE
+        202        SUBSTREAM MIXED TEMP=10. PRES=1. <atm>
+        203        MOLE-FLOW WATER 1.
+        204
+        205    BLOCK COND HEATER
+        206        PARAM TEMP=25. PRES=1. <atm> DPPARMOPT=NO
+        207
+        208    BLOCK HEATER01 HEATER
+        209        PARAM PRES=1. <atm> DUTY=240000. <kcal/hr> DPPARMOPT=NO
+        210
+        211    BLOCK SEPAR01 FLASH2
+        212        PARAM PRES=1. <atm> DUTY=0.
+        213
+        214    BLOCK LAVEUR SWASH
+        215        PARAM LS-RATIO=1.
+        216
+        217    BLOCK CRSTLZER CRYSTALLIZER
+        218        PARAM OPT-PSD=COPY OPT-PSD=COPY TEMP=20. PRES=1. <atm>  &
+        219            NPHASE=1 PHASE=L SOLVENT-CID=WATER SOL-BASIS=SOLVENT
+        220        STOIC 1 MIXED HYDRO-02 -1. / CISOLID HYDRO-01 1.
+        221        SOLU-PROFILE SOLUB-TEMP=0. SOLUB-RATIO=0.0259 /  &
+        222            SOLUB-TEMP=10. SOLUB-RATIO=0.0364 / SOLUB-TEMP=20.  &
+        223            SOLUB-RATIO=0.0494 / SOLUB-TEMP=25. SOLUB-RATIO=0.0574 /  &
+        224            SOLUB-TEMP=30. SOLUB-RATIO=0.0678 / SOLUB-TEMP=40.  &
+        225            SOLUB-RATIO=0.0873 / SOLUB-TEMP=50. SOLUB-RATIO=0.1141 /  &
+        226            SOLUB-TEMP=60. SOLUB-RATIO=0.149 / SOLUB-TEMP=70.  &
+        227            SOLUB-RATIO=0.1897 / SOLUB-TEMP=80. SOLUB-RATIO=0.237 /  &
+        228            SOLUB-TEMP=90. SOLUB-RATIO=0.3026 / SOLUB-TEMP=100.  &
+        229            SOLUB-RATIO=0.379
+        230
+        231    BLOCK SECHEUR DRYER
+        232        EXITMOIST WATER CISOLID 0.01 / WATER CIPSD 0.
+        233        OPERATION PRES=1. <atm> DRYER-TYPE=SHORTCUT TEMP=50.
+        234        PARAM MOIST-BASIS=WET
+        235
+        236    BLOCK FILTRE FILTER
+        237        PARAM TYPE=SOLIDS-SEP SOLID-SPLIT=0.99 FLUID-LOAD=0.055  &
+        238            FLASH-MAXIT=30 FLASH-TOL=0.0001 PRES=1. <atm>
+        239
+        240    DESIGN-SPEC DEBITEV
+        241        DEFINE DEBITEAU MASS-FLOW STREAM=VAPEUR SUBSTREAM=MIXED  &
+        242            COMPONENT=WATER UOM="kg/hr"
+        243        SPEC "DEBITEAU" TO "400"
+        244        TOL-SPEC "0.01"
+        245        VARY BLOCK-VAR BLOCK=HEATER01 VARIABLE=DUTY SENTENCE=PARAM  &
+        246            UOM="kcal/hr"
+        247        LIMITS "0" "500000" STEP-SIZE=0.5 MAX-STEP-SIZ=1.
+        248
+        249    EO-CONV-OPTI
+        250
+        251    STREAM-REPOR MOLEFLOW
+        252    ;
+        253    ;
+        254    ;
+        255    ;
+        256    ;
+ *** INPUT TRANSLATOR MESSAGES ***
+
+  *** THIS RUN USES THE PROPERTIES ENTERPRISE DATABASE ***
+      SQLLOCALDB.APESV140 : (DATAVERSION - 40.0.0.13)                         
+      SQLLOCALDB.APV140 : (DATAVERSION - 40.0.0.13)                           
+      SQLLOCALDB.FACTV140 : (DATAVERSION - 40.0.0.12)                         
+      SQLLOCALDB.NISTV140 : (DATAVERSION - 40.0.0.12)                         
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (STELBP.3)       
+      THE PAIR PARAMETERS FOR ELECNRTL OPTION SET HAS BEEN RETRIEVED FROM       
+      DATABANK ENRTL-RK.                                                        
+
+      INFORMATION                                              (GTDATA.4)       
+      PURE COMPONENT PARAMETERS FOR SOME COMPONENTS ARE RETRIEVED FROM          
+      DATABANK ELECPURE. THESE PARAMETERS ARE USED WITH ELECNRTL METHOD.        
+      UNLESS YOU ENTER YOUR OWN PARAMETERS IN PROP-DATA PARAGRAPHS.             
+      PARAMETER VC RETRIEVED FOR COMPONENT H2SO4                                
+      PARAMETER DGFORM RETRIEVED FOR COMPONENT H2SO4                            
+      PARAMETER DHFORM RETRIEVED FOR COMPONENT H2SO4                            
+      PARAMETER OMEGA RETRIEVED FOR COMPONENT H2SO4                             
+      PARAMETER MW RETRIEVED FOR COMPONENT H2SO4                                
+      PARAMETER PC RETRIEVED FOR COMPONENT H2SO4                                
+      PARAMETER TC RETRIEVED FOR COMPONENT H2SO4                                
+      PARAMETER ZC RETRIEVED FOR COMPONENT H2SO4                                
+      PARAMETER RKTZRA RETRIEVED FOR COMPONENT H2SO4                            
+      PARAMETER PLXANT RETRIEVED FOR COMPONENT WATER                            
+      PARAMETER PLXANT RETRIEVED FOR COMPONENT H2SO4                            
+      PARAMETER CPAQ0 RETRIEVED FOR COMPONENT SO4--                             
+      PARAMETER THRSWT(ELEMENT/3) RETRIEVED FOR COMPONENT H2SO4                 
+      PARAMETER CPAQ0 RETRIEVED FOR COMPONENT HSO4-                             
+      PARAMETER THRSWT(ELEMENT/3) RETRIEVED FOR COMPONENT WATER                 
+ 
+ DESIGN SPEC: DEBITEV WILL BE INTERPRETED 
+ 
+
+ PDF updated                                                                      TIME =     17.95
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM WHILE INITIALIZING PROPERTY MODELS    
+                                                               (GM05I.1)        
+      NRTL BINARY PARAMETERS FOR ALL COMPONENT PAIRS ARE ZERO,                  
+      YOUR RESULTS MAY NOT BE ACCURATE. PLEASE REVIEW AND PROVIDE BINARY        
+      PARAMETERS AS APPROPRIATE.                                                
+
+ *** CALCULATION TRACE ***
+
+
+ *** FLOWSHEET ANALYSIS MESSAGES ***
+
+ FLOWSHEET CONNECTIVITY BY STREAMS       
+
+   STREAM     SOURCE     DEST           STREAM     SOURCE     DEST
+   ALIM       ----       HEATER01       L-LAVAGE   ----       LAVEUR  
+   VAPEUR     SEPAR01    COND           CONCENT    SEPAR01    CRSTLZER
+   EAUREC     COND       ----           LIQ+SOL    CRSTLZER   FILTRE  
+   LIQUIDE    FILTRE     ----           CRISTALS   FILTRE     LAVEUR  
+   L-CHAUFF   HEATER01   SEPAR01        CRIS-LAV   LAVEUR     SECHEUR 
+   LIQUIDLV   LAVEUR     ----           CRISTSEC   SECHEUR    ----    
+
+ FLOWSHEET CONNECTIVITY BY BLOCKS        
+
+   BLOCK        INLETS                         OUTLETS
+   SEPAR01      L-CHAUFF                       VAPEUR CONCENT              
+   COND         VAPEUR                         EAUREC                      
+   CRSTLZER     CONCENT                        LIQ+SOL                     
+   FILTRE       LIQ+SOL                        LIQUIDE CRISTALS            
+   HEATER01     ALIM                           L-CHAUFF                    
+   LAVEUR       CRISTALS L-LAVAGE              CRIS-LAV LIQUIDLV           
+   SECHEUR      CRIS-LAV                       CRISTSEC                    
+
+      BLOCK $OLVER01 (METHOD: SECANT  ) HAS BEEN DEFINED TO CONVERGE
+                SPECS : DEBITEV
+
+      COMPUTATION ORDER FOR THE FLOWSHEET IS:
+      $OLVER01 HEATER01 SEPAR01 
+      (RETURN $OLVER01) 
+      COND CRSTLZER FILTRE LAVEUR SECHEUR 
+
+
+Calculations begin                                                              time      0.58
+
+
+ SIMULATION CALCULATIONS BEGIN                                                    TIME =      0.58
+
+      CONVERGENCE BLOCK $OLVER01  METHOD: SECANT                                  TIME =      0.58
+     SPECS: DEBITEV
+
+      ENTHALPY CALCULATION FOR INLET STREAM ALIM OF BLOCK HEATER01                TIME =    108.33
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   2  T =  353.150      P =  101325.      V =  0.00000      Q =  0.00000    
+
+      UOS BLOCK HEATER01 MODEL: HEATER                                            TIME =    108.40
+      KODE = 1  NTRIAL =   6  T =  373.332      P =  101325.      V = 0.486180      Q =  0.00000    
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         0
+          ERRORS      0        0         0
+        WARNINGS      1        0         0
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ CHANGES WERE MADE TO STREAM       ALIM     12/16/2026   23:39:02:99 
+ STREAM ALIM
+     SUBSTREAM MIXED TEMP=80. PRES=1. <atm> MASS-FLOW=1000.
+     MASS-FRAC WATER 0.84 / HYDRO-01 0. / SODIU-01 0.01 /  &
+         HYDRO-02 0.15
+
+ PDF updated                                                                      TIME =    201.21
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+ 
+ DESIGN SPEC: DEBITEV WILL BE INTERPRETED 
+ 
+
+      GENERATING RESULTS FOR UOS BLOCK HEATER01 MODEL: HEATER                     TIME =    201.26
+
+
+Calculations begin                                                              time    201.28
+
+
+      ENTHALPY CALCULATION FOR INLET STREAM ALIM OF BLOCK HEATER01                TIME =    201.28
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   2  T =  353.150      P =  101325.      V =  0.00000      Q =  0.00000    
+
+      UOS BLOCK HEATER01 MODEL: HEATER                                            TIME =    201.29
+      KODE = 1  NTRIAL =   4  T =  376.210      P =  101325.      V = 0.456425      Q =  0.00000    
+
+      UOS BLOCK SEPAR01  MODEL: FLASH2                                            TIME =    214.11
+      KODE = 1  NTRIAL =   6  T =  376.210      P =  101325.      V = 0.456425      Q =  0.00000    
+
+      CONVERGENCE BLOCK $OLVER01  METHOD: SECANT                                  TIME =    246.64
+      ITER   0 For Specs:        DEBITEV
+      SPEC   1 ERROR =   5.0804     OLD X =  0.27912E+06 NEW X =  0.56987E+06
+
+  LOOP $OLVER01 ITER    1:   1 VARS NOT CONVERGED, MAX ERR/TOL      508.04        TIME =    246.66
+
+      UOS BLOCK HEATER01 MODEL: HEATER                                            TIME =    256.66
+      KODE = 1  NTRIAL =   6  T =  425.290      P =  101325.      V = 0.927704      Q =  0.00000    
+
+      UOS BLOCK SEPAR01  MODEL: FLASH2                                            TIME =    261.85
+      KODE = 1  NTRIAL =   6  T =  425.290      P =  101325.      V = 0.927704      Q =  0.00000    
+
+      CONVERGENCE BLOCK $OLVER01  METHOD: SECANT                                  TIME =    265.00
+      ITER   2 For Specs:        DEBITEV
+      SPEC   1 ERROR =   423.34     OLD X =  0.56987E+06 NEW X =  0.27559E+06
+
+  LOOP $OLVER01 ITER    2:   1 VARS NOT CONVERGED, MAX ERR/TOL      42334.        TIME =    265.00
+
+      UOS BLOCK HEATER01 MODEL: HEATER                                            TIME =    265.00
+      KODE = 1  NTRIAL =   5  T =  376.172      P =  101325.      V = 0.450144      Q =  0.00000    
+
+      UOS BLOCK SEPAR01  MODEL: FLASH2                                            TIME =    265.01
+      KODE = 1  NTRIAL =   5  T =  376.172      P =  101325.      V = 0.450145      Q =  0.00000    
+
+      CONVERGENCE BLOCK $OLVER01  METHOD: SECANT                                  TIME =    265.01
+      ITER   3 For Specs:        DEBITEV
+      SPEC   1 ERROR = -0.49311     OLD X =  0.27559E+06 NEW X =  0.27590E+06
+
+  LOOP $OLVER01 ITER    3:   1 VARS NOT CONVERGED, MAX ERR/TOL     -49.311        TIME =    265.02
+
+      UOS BLOCK HEATER01 MODEL: HEATER                                            TIME =    265.02
+      KODE = 1  NTRIAL =   2  T =  376.175      P =  101325.      V = 0.450695      Q =  0.00000    
+
+      UOS BLOCK SEPAR01  MODEL: FLASH2                                            TIME =    265.02
+      KODE = 1  NTRIAL =   2  T =  376.175      P =  101325.      V = 0.450690      Q =  0.00000    
+
+      CONVERGENCE BLOCK $OLVER01  METHOD: SECANT                                  TIME =    265.02
+      ITER   4 For Specs:        DEBITEV
+      SPEC   1 ERROR = -0.87487E-02                          X =  0.27590E+06
+
+  LOOP $OLVER01 ITER    4:     *** CONVERGED *** , MAX ERR/TOL    -0.87487        TIME =    265.02
+
+      UOS BLOCK COND     MODEL: HEATER                                            TIME =    265.03
+      KODE = 2  NTRIAL =   2  T =  298.150      P =  101325.      V =  0.00000      Q = -287378.    
+
+      UOS BLOCK CRSTLZER MODEL: CRYSTALLIZER                                      TIME =    265.03
+
+      SPEC = TP    TEMP =   293.15      PRES =  0.10132E+06  DUTY =  -90391.    
+      CRYSTAL PROD RATE =  0.35629E-01  RECYCLED FLOW RATE =   0.0000    
+      VENT FLOW =    0.0000      MAGMA DEN =   233.20      RES TIME =   0.0000    
+
+      UOS BLOCK FILTRE   MODEL: FILTER                                            TIME =    265.05
+
+      ENTHALPY CALCULATION FOR INLET STREAM L-LAVAGE OF BLOCK LAVEUR              TIME =    265.07
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   2  T =  283.150      P =  101325.      V =  0.00000      Q =  0.00000    
+
+      UOS BLOCK LAVEUR   MODEL: SWASH                                             TIME =    265.07
+      MIXING EFFICIENCY =     1.00      BYPASS FRACTION =     0.00    
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "LAVEUR" (MODEL: "SWASH")  
+                                                               (USS10.3)        
+      LIQUID FLOW IS TOO SMALL FOR GIVEN L TO S RATIO.                          
+
+      UOS BLOCK SECHEUR  MODEL: DRYER                                             TIME =    265.08
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER") 
+                                                               (USS11I.12)      
+      A CALCULATED EVAPORATION RATE IS NEGATIVE                                 
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q =  0.00000    
+      T-LOOP CONVERGED IN   1 ITERATIONS.  T =  373.1478
+      KODE = 3  NTRIAL =   2  T = 373.1478  P =  101325.      V =  1.00000      Q =  19685.1    
+
+  **  ERROR WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER")   
+                                                               (USS11I.17)      
+      DEW POINT CALCULATION FAILED.                                             
+
+      GENERATING RESULTS FOR UOS BLOCK COND     MODEL: HEATER                     TIME =    265.35
+
+      GENERATING RESULTS FOR UOS BLOCK HEATER01 MODEL: HEATER                     TIME =    265.36
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q = 1.505192E-10
+
+ Report Writer entered                                                            Time =    305.42
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q = 1.505192E-10
+
+ Results generated                                                                Time =    305.53
+
+ Report Writer entered                                                            Time =    305.88
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q = 1.505192E-10
+
+ Results generated                                                                Time =    305.94
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         0
+          ERRORS      0        0         1
+        WARNINGS      1        0         2
+
+ Report Writer entered                                                            Time =    447.38
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q = 1.505192E-10
+
+ Results generated                                                                Time =    447.45
+
+ Report Writer entered                                                            Time =    447.77
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q = 1.505192E-10
+
+ Results generated                                                                Time =    447.83
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         0
+          ERRORS      0        0         1
+        WARNINGS      1        0         2
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ CHANGES WERE MADE TO STREAM       L-LAVAGE 12/16/2026   23:47:37:09 
+ STREAM L-LAVAGE
+     SUBSTREAM MIXED TEMP=10. PRES=1. <atm> MOLE-FLOW=7.12
+     MOLE-FLOW WATER 1.
+
+ PDF updated                                                                      TIME =    716.15
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+  *   WARNING IN A "STREAM" PARAGRAPH                                           
+      STREAM NAME: L-LAVAGE                                    (STSTRM.29)      
+      COMPONENT MOLE FLOWS OF SUBSTREAM: "MIXED"                                
+      ARE NORMALIZED TO THE TOTAL MOLE FLOW VALUE.                              
+
+
+Calculations begin                                                              time    716.22
+
+
+      ENTHALPY CALCULATION FOR INLET STREAM L-LAVAGE OF BLOCK LAVEUR              TIME =    716.22
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   2  T =  283.150      P =  101325.      V =  0.00000      Q =  0.00000    
+
+      UOS BLOCK LAVEUR   MODEL: SWASH                                             TIME =    716.22
+      MIXING EFFICIENCY =     1.00      BYPASS FRACTION =     0.00    
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  285.802      P =  101325.      V =  0.00000      Q =-1.164252E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q = 1.505192E-10
+      STREAM LIQUIDLV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  285.802      P =  101325.      V =  0.00000      Q =-2.275257E-11
+
+      UOS BLOCK SECHEUR  MODEL: DRYER                                             TIME =    722.17
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER") 
+                                                               (USS11I.12)      
+      A CALCULATED EVAPORATION RATE IS NEGATIVE                                 
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q =  0.00000    
+      T-LOOP CONVERGED IN   1 ITERATIONS.  T =  373.1478
+      KODE = 3  NTRIAL =   2  T = 373.1478  P =  101325.      V =  1.00000      Q =  89761.6    
+
+  **  ERROR WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER")   
+                                                               (USS11I.17)      
+      DEW POINT CALCULATION FAILED.                                             
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  285.802      P =  101325.      V =  0.00000      Q =-1.164252E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q = 1.152464E-10
+      STREAM LIQUIDLV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  285.802      P =  101325.      V =  0.00000      Q =-2.275257E-11
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ CHANGES WERE MADE TO STREAM       L-LAVAGE 12/16/2026   23:51:08:99 
+ STREAM L-LAVAGE
+     SUBSTREAM MIXED TEMP=10. PRES=1. <atm>
+     MOLE-FLOW WATER 1.
+
+ PDF updated                                                                      TIME =    927.89
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+
+Calculations begin                                                              time    927.97
+
+
+      ENTHALPY CALCULATION FOR INLET STREAM L-LAVAGE OF BLOCK LAVEUR              TIME =    927.97
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   2  T =  283.150      P =  101325.      V =  0.00000      Q =  0.00000    
+
+      UOS BLOCK LAVEUR   MODEL: SWASH                                             TIME =    927.98
+      MIXING EFFICIENCY =     1.00      BYPASS FRACTION =     0.00    
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "LAVEUR" (MODEL: "SWASH")  
+                                                               (USS10.3)        
+      LIQUID FLOW IS TOO SMALL FOR GIVEN L TO S RATIO.                          
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.358      P =  101325.      V =  0.00000      Q =  0.00000    
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q = 1.152464E-10
+
+      UOS BLOCK SECHEUR  MODEL: DRYER                                             TIME =    935.39
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER") 
+                                                               (USS11I.12)      
+      A CALCULATED EVAPORATION RATE IS NEGATIVE                                 
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q =  0.00000    
+      T-LOOP CONVERGED IN   1 ITERATIONS.  T =  373.1478
+      KODE = 3  NTRIAL =   2  T = 373.1478  P =  101325.      V =  1.00000      Q =  19685.1    
+
+  **  ERROR WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER")   
+                                                               (USS11I.17)      
+      DEW POINT CALCULATION FAILED.                                             
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.358      P =  101325.      V =  0.00000      Q =  0.00000    
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q = 6.450822E-11
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ BLOCK        LAVEUR   IS GENERATED BECAUSE OF OTHER CHANGES 12/17/2026   00:04:03:60 
+ BLOCK LAVEUR SWASH
+     PARAM LS-RATIO=1.
+
+ CHANGES WERE MADE TO BLOCK        SECHEUR  12/17/2026   00:04:03:60 
+ BLOCK SECHEUR DRYER
+     EXITMOIST WATER CISOLID 0. / WATER CIPSD 0.
+     OPERATION PRES=1. <atm> DRYER-TYPE=SHORTCUT TEMP=50.
+     PARAM MOIST-BASIS=WET
+
+ PDF updated                                                                      TIME =   1702.71
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+Calculations begin                                                              time   1702.83
+
+
+      UOS BLOCK LAVEUR   MODEL: SWASH                                             TIME =   1702.83
+      MIXING EFFICIENCY =     1.00      BYPASS FRACTION =     0.00    
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "LAVEUR" (MODEL: "SWASH")  
+                                                               (USS10.3)        
+      LIQUID FLOW IS TOO SMALL FOR GIVEN L TO S RATIO.                          
+
+      UOS BLOCK SECHEUR  MODEL: DRYER                                             TIME =   1702.83
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q =  0.00000    
+      T-LOOP CONVERGED IN   1 ITERATIONS.  T =  373.1478
+      KODE = 3  NTRIAL =   2  T = 373.1478  P =  101325.      V =  1.00000      Q =  20673.4    
+
+  **  ERROR WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER")   
+                                                               (USS11I.17)      
+      DEW POINT CALCULATION FAILED.                                             
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q =-9.072616E-11
+
+ Report Writer entered                                                            Time =   1792.39
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q =-9.072616E-11
+
+ Results generated                                                                Time =   1792.49
+
+ Report Writer entered                                                            Time =   1792.95
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  101325.      V =  0.00000      Q =-9.072616E-11
+
+ Results generated                                                                Time =   1793.04
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         0
+          ERRORS      0        0         4
+        WARNINGS      1        0         7
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ FLOWSHEET    IS GENERATED BECAUSE OF OTHER CHANGES 12/17/2026   00:58:53:64 
+ FLOWSHEET
+     BLOCK SEPAR01 IN=L-CHAUFF OUT=VAPEUR CONCENT
+     BLOCK COND IN=VAPEUR OUT=EAUREC
+     BLOCK CRSTLZER IN=CONCENT OUT=LIQ+SOL
+     BLOCK FILTRE IN=LIQ+SOL OUT=LIQUIDE CRISTALS
+     BLOCK HEATER01 IN=ALIM OUT=L-CHAUFF
+     BLOCK LAVEUR IN=CRISTALS L-LAVAGE OUT=CRIS-LAV LIQUIDLV
+     BLOCK SECHEUR IN=CRIS-LAV OUT=CRISTSEC
+
+ STREAM       L-LAVAGE IS GENERATED BECAUSE OF OTHER CHANGES 12/17/2026   00:58:53:64 
+ STREAM L-LAVAGE
+     SUBSTREAM MIXED TEMP=10. PRES=1. <atm>
+     MOLE-FLOW WATER 1.
+
+ CHANGES WERE MADE TO BLOCK        SECHEUR  12/17/2026   00:58:53:64 
+ BLOCK SECHEUR DRYER
+     EXITMOIST WATER CISOLID 0. / WATER CIPSD 0.
+     OPERATION PRES=1. <atm> DRYER-TYPE=SHORTCUT TEMP=90.
+     PARAM MOIST-BASIS=WET
+
+ TITLE        IS  NEW 12/17/2026   00:58:53:64 
+ TITLE
+
+ PDF updated                                                                      TIME =   4992.77
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+
+Calculations begin                                                              time   4992.84
+
+
+      ENTHALPY CALCULATION FOR INLET STREAM L-LAVAGE OF BLOCK LAVEUR              TIME =   4992.84
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   2  T =  283.150      P =  101325.      V =  0.00000      Q =  0.00000    
+
+      UOS BLOCK LAVEUR   MODEL: SWASH                                             TIME =   4992.85
+      MIXING EFFICIENCY =     1.00      BYPASS FRACTION =     0.00    
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "LAVEUR" (MODEL: "SWASH")  
+                                                               (USS10.3)        
+      LIQUID FLOW IS TOO SMALL FOR GIVEN L TO S RATIO.                          
+
+      UOS BLOCK SECHEUR  MODEL: DRYER                                             TIME =   4992.85
+      KODE = 2  NTRIAL =   2  T =  363.150      P =  101325.      V =  0.00000      Q =  0.00000    
+      T-LOOP CONVERGED IN   1 ITERATIONS.  T =  373.1478
+      KODE = 3  NTRIAL =   2  T = 373.1478  P =  101325.      V =  1.00000      Q =  17668.4    
+
+  **  ERROR WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER")   
+                                                               (USS11I.17)      
+      DEW POINT CALCULATION FAILED.                                             
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   3  T =  363.150      P =  101325.      V =  0.00000      Q =-3.629046E-10
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ CHANGES WERE MADE TO BLOCK        SECHEUR  12/17/2026   01:00:55:99 
+ BLOCK SECHEUR DRYER
+     EXITMOIST WATER CISOLID 0. / WATER CIPSD 0.
+     OPERATION PRES=0.08 <atm> DRYER-TYPE=SHORTCUT TEMP=50.
+     PARAM MOIST-BASIS=WET
+
+ PDF updated                                                                      TIME =   5115.07
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+
+Calculations begin                                                              time   5115.14
+
+
+      UOS BLOCK SECHEUR  MODEL: DRYER                                             TIME =   5115.14
+      KODE = 2  NTRIAL =   4  T =  323.150      P =  8106.00      V = 0.979927      Q =  0.00000    
+      T-LOOP CONVERGED IN   1 ITERATIONS.  T =  314.8487
+      KODE = 3  NTRIAL =   2  T = 314.8487  P =  8106.00      V =  1.00000      Q =  1214.51    
+
+  **  ERROR WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER")   
+                                                               (USS11I.17)      
+      DEW POINT CALCULATION FAILED.                                             
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   5  T =  323.150      P =  8106.00      V = 0.979927      Q =-4.832511E-03
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ CHANGES WERE MADE TO BLOCK        SECHEUR  12/17/2026   01:02:07:99 
+ BLOCK SECHEUR DRYER
+     EXITMOIST WATER CISOLID 0. / WATER CIPSD 0.
+     OPERATION PRES=0.075 <atm> DRYER-TYPE=SHORTCUT TEMP=50.
+     PARAM MOIST-BASIS=WET
+
+ PDF updated                                                                      TIME =   5186.52
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+
+Calculations begin                                                              time   5186.64
+
+
+      UOS BLOCK SECHEUR  MODEL: DRYER                                             TIME =   5186.64
+      KODE = 2  NTRIAL =   4  T =  323.150      P =  7599.38      V = 0.982067      Q =  0.00000    
+      T-LOOP CONVERGED IN   1 ITERATIONS.  T =  313.6265
+      KODE = 3  NTRIAL =   2  T = 313.6265  P =  7599.38      V =  1.00000      Q =  1107.07    
+
+  **  ERROR WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL: "DRYER")   
+                                                               (USS11I.17)      
+      DEW POINT CALCULATION FAILED.                                             
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   5  T =  323.150      P =  7599.38      V = 0.982067      Q =-4.619633E-04
+
+ Report Writer entered                                                            Time =   5264.72
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   5  T =  323.150      P =  7599.38      V = 0.982067      Q =-4.619633E-04
+
+ Results generated                                                                Time =   5264.78
+
+ Report Writer entered                                                            Time =   5265.18
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   5  T =  323.150      P =  7599.38      V = 0.982067      Q =-4.619633E-04
+
+ Results generated                                                                Time =   5265.26
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         0
+          ERRORS      0        0         7
+        WARNINGS      1        0         8
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ CHANGES WERE MADE TO BLOCK        SECHEUR  12/17/2026   01:07:41:09 
+ BLOCK SECHEUR DRYER
+     PARAM NPHASE=1 PHASE=L
+     EXITMOIST WATER CISOLID 0. / WATER CIPSD 0.
+     OPERATION PRES=0.075 <atm> DRYER-TYPE=SHORTCUT TEMP=50.
+     PARAM MOIST-BASIS=WET
+
+ PDF updated                                                                      TIME =   5520.09
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+
+Calculations begin                                                              time   5520.17
+
+
+      UOS BLOCK SECHEUR  MODEL: DRYER                                             TIME =   5520.17
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  7599.38      V =  0.00000      Q =  0.00000    
+
+  *** SEVERE ERROR WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL:     
+      "DRYER")                                                 (FLASH.11)       
+      INVALID FLASH SPECIFICATIONS GIVEN.  A SINGLE PHASE, PV FLASH             
+      WAS SPECIFIED.  PQ FLASH PERFORMED INSTEAD.                               
+      H-LOOP : NTRIAL =   4 IFLAG = 2 VAR =  323.150    
+      KODE = 1  NTRIAL =   2  T =  323.150      P =  7599.38      V =  0.00000      Q =  0.00000    
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  7599.38      V =  0.00000      Q =-2.268154E-11
+
+ Report Writer entered                                                            Time =   5536.95
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  7599.38      V =  0.00000      Q =-2.268154E-11
+
+ Results generated                                                                Time =   5537.04
+
+ Report Writer entered                                                            Time =   5537.45
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM CRISTSEC WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  7599.38      V =  0.00000      Q =-2.268154E-11
+
+ Results generated                                                                Time =   5537.53
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         1
+          ERRORS      0        0         7
+        WARNINGS      1        0         8
+<reset scope>
+<reset scope>
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ RENAME       IS  NEW 12/17/2026   01:13:51:99 
+ RENAME
+     STREAM  &
+         "TEMP1" "GAZ-OUT"
+
+ FLOWSHEET    IS  NEW 12/17/2026   01:13:51:99 
+ FLOWSHEET
+     BLOCK SEPAR01 IN=L-CHAUFF OUT=VAPEUR CONCENT
+     BLOCK COND IN=VAPEUR OUT=EAUREC
+     BLOCK CRSTLZER IN=CONCENT OUT=LIQ+SOL
+     BLOCK FILTRE IN=LIQ+SOL OUT=LIQUIDE CRISTALS
+     BLOCK HEATER01 IN=ALIM OUT=L-CHAUFF
+     BLOCK LAVEUR IN=CRISTALS L-LAVAGE OUT=CRIS-LAV LIQUIDLV
+     BLOCK SECHEUR IN=CRIS-LAV OUT=CRISTSEC GAZ-OUT
+
+ PDF updated                                                                      TIME =   5890.46
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+ *** FLOWSHEET ANALYSIS MESSAGES ***
+ CONVERGENCE BLOCK $OLVER01 FOR DESIGN SPEC DEBITEV  IS DELETED
+
+ FLOWSHEET CONNECTIVITY BY STREAMS       
+
+   STREAM     SOURCE     DEST           STREAM     SOURCE     DEST
+   ALIM       ----       HEATER01       L-LAVAGE   ----       LAVEUR  
+   VAPEUR     SEPAR01    COND           CONCENT    SEPAR01    CRSTLZER
+   EAUREC     COND       ----           LIQ+SOL    CRSTLZER   FILTRE  
+   LIQUIDE    FILTRE     ----           CRISTALS   FILTRE     LAVEUR  
+   L-CHAUFF   HEATER01   SEPAR01        CRIS-LAV   LAVEUR     SECHEUR 
+   LIQUIDLV   LAVEUR     ----           CRISTSEC   SECHEUR    ----    
+   GAZ-OUT    SECHEUR    ----                                         
+
+ FLOWSHEET CONNECTIVITY BY BLOCKS        
+
+   BLOCK        INLETS                         OUTLETS
+   SEPAR01      L-CHAUFF                       VAPEUR CONCENT              
+   COND         VAPEUR                         EAUREC                      
+   CRSTLZER     CONCENT                        LIQ+SOL                     
+   FILTRE       LIQ+SOL                        LIQUIDE CRISTALS            
+   HEATER01     ALIM                           L-CHAUFF                    
+   LAVEUR       CRISTALS L-LAVAGE              CRIS-LAV LIQUIDLV           
+   SECHEUR      CRIS-LAV                       CRISTSEC GAZ-OUT            
+
+      BLOCK $OLVER02 (METHOD: SECANT  ) HAS BEEN DEFINED TO CONVERGE
+                SPECS : DEBITEV
+
+      COMPUTATION ORDER FOR THE FLOWSHEET IS:
+      $OLVER02 HEATER01 SEPAR01 
+      (RETURN $OLVER02) 
+      COND CRSTLZER FILTRE LAVEUR SECHEUR 
+
+
+Calculations begin                                                              time   5890.54
+
+
+      CONVERGENCE BLOCK $OLVER02  METHOD: SECANT                                  TIME =   5890.54
+      ITER   0 For Specs:        DEBITEV
+
+      CONVERGENCE BLOCK $OLVER02  METHOD: SECANT                                  TIME =   5890.54
+      ITER   1 For Specs:        DEBITEV
+      SPEC   1 ERROR = -0.87487E-02                          X =  0.27590E+06
+
+  LOOP $OLVER02 ITER    1:     *** CONVERGED *** , MAX ERR/TOL    -0.87487        TIME =   5890.55
+
+      UOS BLOCK SECHEUR  MODEL: DRYER                                             TIME =   5890.55
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  7599.38      V =  0.00000      Q =  0.00000    
+
+  *** SEVERE ERROR WHILE EXECUTING UNIT OPERATIONS BLOCK: "SECHEUR" (MODEL:     
+      "DRYER")                                                 (FLASH.11)       
+      INVALID FLASH SPECIFICATIONS GIVEN.  A SINGLE PHASE, PV FLASH             
+      WAS SPECIFIED.  PQ FLASH PERFORMED INSTEAD.                               
+      H-LOOP : NTRIAL =   4 IFLAG = 2 VAR =  323.150    
+      KODE = 1  NTRIAL =   2  T =  323.150      P =  7599.38      V =  0.00000      Q =  0.00000    
+      STREAM CRIS-LAV WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  290.357      P =  101325.      V =  0.00000      Q = 1.134077E-10
+      STREAM GAZ-OUT WILL BE FLASHED FOR PROPERTY CALCULATIONS.
+      KODE = 2  NTRIAL =   2  T =  323.150      P =  7599.38      V =  0.00000      Q =-2.268154E-11
+<reset scope>
+<reset scope>
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         2
+          ERRORS      0        0         7
+        WARNINGS      1        0         8
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         2
+          ERRORS      0        0         7
+        WARNINGS      1        0         8
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         2
+          ERRORS      0        0         7
+        WARNINGS      1        0         8
