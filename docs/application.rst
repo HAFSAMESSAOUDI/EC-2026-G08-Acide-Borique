@@ -49,7 +49,7 @@ calculé par Python n'est donc pas une température de sortie directement
 comparée au bloc Aspen.
 
 Rétention de liqueur calculée
-----------------------------
+-----------------------------
 
 La rétention n'est plus une entrée. Elle est estimée par le volume de
 liqueur qui remplit les vides d'un gâteau filtré supposé saturé :
